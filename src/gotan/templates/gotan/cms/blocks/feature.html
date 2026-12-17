@@ -1,0 +1,37 @@
+{% load wagtailcore_tags wagtailimages_tags %}
+
+<div class="c-feature" data-test-id="feature-block-component">
+    <figure class="c-figure c-feature__background u-mask" data-test-id="feature-block-backgroundimg">
+        {% image self.image fill-1920x1080 class="c-figure__image" %}
+    </figure>
+
+    <div class="c-feature__textblock{% if self.theme == 'white' %} c-feature__textblock--alt{% endif %}{% if self.layout == 'right' %} c-feature__textblock--right{% else %} c-feature__textblock--left{% endif %} u-mask" data-test-id="feature-block-textarea">
+        <h5 class="c-feature__textblock-subtitle mt-0 {% if not self.theme == 'white' %} u-text-color--white{% endif %}">{{ self.sub_title }}</h5>
+        {% if self.theme == 'white' %}
+            {% include 'gotan/cms/includes/title_with_underline.html' with title=self.title %}
+        {% else %}
+            {% include 'gotan/cms/includes/title_with_underline.html' with title=self.title extraClass="u-text-color--white" %}
+        {% endif %}
+        <div class="c-feature__richtext lead">
+            {{ self.text|richtext }}
+        </div>
+        {% if self.cta_link %}
+            <div class="c-feature__textblock-cta">
+                {% if page.theme == 'professional' and self.theme == 'white' %}
+                    {% include 'gotan/cms/includes/cta.html' with is_primary=True is_alt=False has_icon=True text=self.cta_link_text|default:self.cta_link.title link=self.cta_link.url %}
+                {% elif page.theme == 'professional' %}
+                    {% include 'gotan/cms/includes/cta.html' with is_primary=False is_alt=False has_icon=True text=self.cta_link_text|default:self.cta_link.title link=self.cta_link.url %}
+                {% elif self.theme == 'white' %}
+                    {% include 'gotan/cms/includes/cta.html' with is_primary=True is_alt=False has_icon=True text=self.cta_link_text|default:self.cta_link.title link=self.cta_link.url %}
+                {% else %}
+                    {% include 'gotan/cms/includes/cta.html' with is_primary=False is_alt=True has_icon=True text=self.cta_link_text|default:self.cta_link.title link=self.cta_link.url %}
+                {% endif %}
+            </div>
+        {% endif %}
+        {% if self.cta_external_url %}
+            <div class="c-feature__textblock-cta">
+                {% include 'gotan/cms/includes/cta.html' with is_primary=True is_alt=False is_external=True has_icon=True text=self.cta_link_text link=self.cta_external_url %}
+            </div>
+        {% endif %}
+    </div>
+</div>

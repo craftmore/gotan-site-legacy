@@ -1,0 +1,26 @@
+.c-input {
+    height: 65px;
+    background-color: transparent;
+    border: 3px solid $color-input;
+    color: $color-clear;
+    font-family: $font-stack-heading;
+    font-size: 20px;
+    line-height: 18px;
+    padding-left: 40px;
+
+    &--search {
+        background-color: $color-clear;
+        color: $color-purple-dark;
+        border-color: $color-clear;
+
+        &:focus,
+        &:active {
+            border-color: $color-purple-dark;
+        }
+    }
+}
+
+input[type='text']::placeholder {
+    color: currentColor;
+    opacity: 1;
+}

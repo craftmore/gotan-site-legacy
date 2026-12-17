@@ -1,0 +1,8 @@
+include CHANGES.md
+include manage.py
+include package.json
+include README.md
+
+recursive-include src/gotan/locale *.*
+recursive-include src/gotan/templates *.*
+recursive-include src/gotan/static/gotan *.*

@@ -1,0 +1,100 @@
+.c-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 100px;
+
+    .disabled {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    &__item {
+        color: $color-purple;
+    }
+
+    &__link {
+        display: flex;
+        border-image-slice: 6 !important; // stylelint-disable-line
+
+        @include media-breakpoint-up(md) {
+            border-image-slice: 13 !important; // stylelint-disable-line
+        }
+
+        &--previous {
+            margin-right: 28px;
+
+            @include media-breakpoint-up(md) {
+                margin-right: 118px;
+            }
+        }
+
+        &--next {
+            margin-left: 28px;
+
+            @include media-breakpoint-up(md) {
+                margin-left: 118px;
+            }
+        }
+
+        &--controls {
+            transition: color $default-transition, border $default-transition, background-color $default-transition;
+            border-style: solid;
+            border-width: 3px;
+            padding: 5px;
+
+            @include media-breakpoint-up(md) {
+                padding: 24px;
+            }
+
+            &:hover {
+                background-color: rgba($color-purple, .1);
+            }
+        }
+
+        &--num {
+            transition: color $default-transition, background-color $default-transition;
+            padding: 8px 13px;
+
+            @include media-breakpoint-up(md) {
+                padding: 11px 16px;
+            }
+
+            &:hover {
+                background-color: rgba($color-purple, .1);
+            }
+        }
+
+        &--current {
+            background-color: rgba($color-purple, .2);
+        }
+    }
+
+    &__icon {
+        align-self: center;
+        @include size(15px);
+    }
+
+    &__link-row {
+        display: flex;
+        list-style-type: none;
+    }
+
+    &__spacer {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+    }
+
+    &__page-num {
+        font-family: $font-stack-heading;
+        font-size: 20px;
+        text-align: center;
+        line-height: 18px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 5px 4px;
+    }
+}

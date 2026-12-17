@@ -1,0 +1,213 @@
+.c-filter {
+    
+    &__toggle {
+        width: 100%;
+        padding-right: 32px;
+        padding-left: 32px;
+        justify-content: flex-start;
+        z-index: 25;
+    }
+
+    &__indicator {
+        display: none;
+        margin-right: 10px;
+        width: 9px;
+        height: 9px;
+        border-radius: 100%;
+        background-color: $color-success;
+
+        &--visible {
+            display: inline-block;
+        }
+    }
+
+    &__total {
+        margin-left: 5px;
+    }
+
+    svg {
+        margin-left: auto;
+        pointer-events: none;
+    }
+
+    &__toggle-input {
+        display: none;
+
+        &:checked {
+            ~ .c-filter__list {
+                max-height: 300vh;
+                padding: 32px;
+                pointer-events: all;
+            }
+        }
+    }
+
+    &__list {
+        position: absolute;
+        top: 80%;
+        width: calc(100% - 30px);
+        padding: 0 32px;
+        margin: 0;
+        display: flex;
+        flex-flow: column nowrap;
+        gap: 14px;
+        background-color: $color-component-bg;
+        list-style: none;
+        max-height: 0;
+        transition: all .3s ease-in-out;
+        pointer-events: none;
+        z-index: 20;
+        
+        @include media-breakpoint-up(lg) {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+        }
+
+        @include media-breakpoint-up(xl) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    &__container {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(2, 1fr);
+        
+        @include media-breakpoint-up(md) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    &__input {
+        display: none;
+
+        &:checked + .c-filter__button {
+            color: $color-clear;
+            border-image-source: url("../assets/images/filter-filled.svg");
+            border-image-slice: 20;
+            border-image-width: 30px;
+            border-image-outset: 1;
+
+            &--fish {
+
+                &::after {
+                    background: url('../assets/images/fish-hover.png') no-repeat center;
+                }
+            }
+    
+            &--vegetarian {
+    
+                &::after {
+                    background: url('../assets/images/vegetarian-hover.png') no-repeat center;
+                }
+            }
+    
+            &--meat {
+    
+                &::after {
+                    background: url('../assets/images/meat-hover.png') no-repeat center;
+                }
+            }
+        }
+    }
+
+    &__button {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        padding: 8px 16px;
+        -webkit-padding-before: 6px;
+        -webkit-padding-after: 10px;
+        cursor: pointer;
+        border-image-source: url("../assets/images/filter-outline.svg");
+        border-image-slice: 34;
+        border-image-width: 30px;
+        border-image-outset: 1;
+        text-align: center;
+        
+        &:hover {
+            color: $color-clear;
+            border-image-source: url("../assets/images/filter-filled.svg");
+            border-image-slice: 34;
+            border-image-width: 30px;
+            border-image-outset: 1;
+        }
+
+        &--fish,
+        &--vegetarian,
+        &--meat {
+
+            &::after {
+                content: '';
+                position: relative;
+                display: inline-block;
+                width: 19px;
+                height: 19px;
+                margin-left: 10px;
+                background-size: 100%;
+            }
+        }
+
+        &--fish {
+
+            &::after {
+                background: url('../assets/images/fish.png') no-repeat center;
+            }
+            
+            &:hover {
+                &::after {
+                    background: url('../assets/images/fish-hover.png') no-repeat center;
+                }
+            }
+        }
+
+        &--vegetarian {
+
+            &::after {
+                width: 21px;
+                height: 18px;
+                background: url('../assets/images/vegetarian.png') no-repeat center;
+            }
+            
+            &:hover {
+                &::after {
+                    background: url('../assets/images/vegetarian-hover.png') no-repeat center;
+                }
+            }
+        }
+
+        &--meat {
+
+            &::after {
+                background: url('../assets/images/meat.png') no-repeat center;
+            }
+            
+            &:hover {
+                &::after {
+                    background: url('../assets/images/meat-hover.png') no-repeat center;
+                }
+            }
+        }
+    }
+
+    &-container {
+        position: relative;
+        margin-top: 50px;
+        
+        @include media-breakpoint-up(xl) {
+            margin-top: 20px;
+        }
+    }
+
+    &-reset {
+        position: absolute;
+        right: 15px;
+        top: -50px;
+        font-family: $font-stack-heading;
+        color: $color-purple;
+        opacity: 1;
+        transition: opacity .3s ease-in-out;
+        cursor: pointer;
+    }
+}

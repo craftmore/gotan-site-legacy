@@ -1,0 +1,19 @@
+// stylelint-disable declaration-no-important
+.c-storytelling-content {
+    background-color: $color-clear !important;
+    color: $color-purple-dark;
+
+    &__title {
+        .u-text-color--white {
+            color: $color-purple-dark !important;
+        }
+    }
+
+    .u-text-color--white {
+        color: $color-purple-dark !important;
+    }
+
+    .c-button--secondary-clear {
+        border-color: $color-purple-dark !important;
+    }
+}

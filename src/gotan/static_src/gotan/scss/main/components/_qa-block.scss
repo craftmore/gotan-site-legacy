@@ -1,0 +1,139 @@
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the QA component.
+// -----------------------------------------------------------------------------
+
+$content-offset: 160px;
+$color-question: #f17f56 !default;
+$color-answer: #b43e1a !default;
+$color-question-alt: $color-blue !default;
+$color-answer-alt: #488c9b !default;
+
+.c-qa-block {
+    position: relative;
+
+    @include media-breakpoint-up(md) {
+        padding-top: $content-offset*0.5;
+    }
+
+    @include media-breakpoint-up(xl) {
+        padding-top: $content-offset;
+    }
+
+    &__title {
+        @include media-breakpoint-down(sm) {
+            @include typeset(h4);
+        }
+    }
+
+    &__text {
+        margin-bottom: 52px;
+
+        @include media-breakpoint-up(md) {
+            margin-bottom: 96px;
+        }
+    }
+
+    &__question,
+    &__answer {
+        position: relative;
+        padding: $grid-gutter-width*0.5;
+        margin-bottom: $grid-gutter-width*0.5;
+        flex: 1 0 0%;
+        max-width: 100%;
+
+        @include media-breakpoint-up(md) {
+            flex: 0 0 80%;
+            max-width: 80%;
+            padding: $grid-gutter-width;
+            margin-bottom: $grid-gutter-width;
+        }
+    }
+
+    &__question {
+        color: $color-clear;
+        background-color: $color-question;
+        margin-right: 15px;
+
+        .c-qa-block--right & {
+            background-color: $color-question-alt;
+
+            &::after {
+                border-right-color: $color-question-alt;
+            }
+        }
+
+        @include media-breakpoint-up(md) {
+            margin-right: 0;
+        }
+    }
+
+    &__question-text {
+        padding: 0 $grid-gutter-width*0.5;
+    }
+
+    &__answer {
+        border: 4px solid $color-answer;
+        margin-left: 15px;
+        margin-right: 15px;
+
+        @include media-breakpoint-up(md) {
+            margin-left: 20%;
+            padding-right: 50px;
+            padding-bottom: 40px;
+        }
+
+        .c-qa-block--right & {
+            border: 4px solid $color-answer-alt;
+
+            &::before {
+                border-left-color: $color-answer-alt;
+            }
+        }
+
+        &::before,
+        &::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            width: 0;
+            height: 0;
+        }
+
+        &::before {
+            top: 6px;
+            border: 20px solid transparent;
+            border-left-color: $color-answer;
+            border-right: 0;
+            border-top: 0;
+            margin-top: -10px;
+            margin-right: -20px;
+        }
+
+        &::after {
+            top: 6px;
+            border: 12px solid transparent;
+            border-left-color: $color-body;
+            border-right: 0;
+            border-top: 0;
+            margin-top: -6px;
+            margin-right: -12px;
+        }
+
+        p {
+            margin: 0;
+            line-height: 32px;
+            letter-spacing: 1.5px;
+        }
+    }
+
+    &__image {
+        height: auto;
+        max-width: 100%;
+
+        @include media-breakpoint-up(md) {
+            height: initial;
+            max-width: initial;
+            @include position(absolute, (-$content-offset) null null 0);
+        }
+    }
+}

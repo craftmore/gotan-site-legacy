@@ -1,0 +1,6 @@
+Sitemap: {{ request.site.root_url }}/sitemap.xml
+
+User-agent: *
+Disallow: /cms
+Disallow: /admin
+Disallow: /healthcheck

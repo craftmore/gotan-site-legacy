@@ -1,0 +1,114 @@
+.c-related-products {
+    z-index: map-get($z-index, zero);
+
+    .c-title-underlined {
+        text-align: center;
+
+        @include media-breakpoint-up(xl) {
+            text-align: left;
+        }
+    }
+
+    &.minus-padding {
+        @include media-breakpoint-up(xl) {
+            margin-top: -345px;
+        }
+    
+        @include media-breakpoint-up(xxl) {
+            margin-top: -260px;
+        }
+    }
+
+    &__item {
+        background-color: $color-clear;
+        height: 250px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: $default-box-shadow;
+
+        &--1 {
+            height: 420px;
+            padding: 40px;
+
+            @include media-breakpoint-up(xl) {
+                height: 630px;
+
+                .c-related-products__title {
+                    @include typeset(h2);
+                }
+
+                .c-related-products__image {
+                    max-height: 520px;
+                }
+            }
+
+            .c-related-products__image {
+                max-height: 240px;
+            }
+
+            .c-related-products__title {
+                @include typeset(h3);
+                margin: 30px 0;
+            }
+        }
+
+        &--2 {
+
+            margin: 0 7px;
+            max-width: 46% !important; // stylelint-disable-line declaration-no-important
+
+            @include media-breakpoint-up(md) {
+                max-width: 48% !important; // stylelint-disable-line declaration-no-important
+            }
+
+            @include media-breakpoint-up(xl) {
+                height: 630px;
+                padding: 80px;
+
+                .c-related-products__image {
+                    max-height: 300px;
+                }
+
+                .c-related-products__title {
+                    @include typeset(h3);
+                    margin: 50px 0;
+                }
+            }
+        }
+
+        &--3 {
+            margin: 0 7px 15px;
+            max-width: 46% !important; // stylelint-disable-line declaration-no-important
+            padding: 25px;
+
+            @include media-breakpoint-up(md) {
+                max-width: 48% !important; // stylelint-disable-line declaration-no-important
+            }
+
+            @include media-breakpoint-up(lg) {
+                max-width: 31% !important; // stylelint-disable-line declaration-no-important
+                height: 630px;
+                padding: 65px 20px;
+
+                .c-related-products__image {
+                    max-height: 300px;
+                }
+
+                .c-related-products__title {
+                    @include typeset(h3);
+                    margin: 50px 0;
+                }
+            }
+
+            @include media-breakpoint-up(xl) {
+                max-width: 32% !important; // stylelint-disable-line declaration-no-important
+            }
+        }
+    }
+
+    &__image {
+        max-height: 126px;
+        width: auto;
+        margin: 0 auto;
+    }
+}

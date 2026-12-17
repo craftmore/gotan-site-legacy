@@ -1,0 +1,85 @@
+/**
+* Cookie component
+*
+* 1. Keep these variables local to the component, as they are not used anywhere else.
+* 2. Prevents repainting of fixed elements within the browser.
+*/
+$c-cookie-background-color: $color-purple-dark !default; /* 1 */
+$c-cookie-offset: ($grid-gutter-width * 0.5) !default;
+$c-cookie-button-background-color: $color-clear !default;
+
+
+.c-cookie {
+    @include position(fixed, null $c-cookie-offset $c-cookie-offset $c-cookie-offset);
+    background-color: $c-cookie-background-color;
+    transition: transform $default-transition;
+    backface-visibility: hidden; /* 2 */
+    box-shadow: 0 15px 40px 0 rgba($color-dark, .25);
+    transform: translateY(130%);
+    z-index: 20;
+    padding: 15px 20px;
+
+    &--show {
+        transform: translateY(0);
+    }
+
+    &__content {
+        @include typeset(paragraph-small);
+        margin-left: -#{$c-cookie-offset};
+        margin-right: -#{$c-cookie-offset};
+        max-width: 95%;
+        padding-right: 10px;
+        color: rgba($color-clear, .9);
+        position: relative;
+
+        @include media-breakpoint-up(lg) {
+            margin-right: 200px; // Creates room for the absolute button
+            margin-top: 5px;
+            margin-bottom: 10px;
+            padding-right: 0;
+        }
+
+        a {
+            text-decoration: underline;
+            color: $color-clear;
+        }
+    }
+
+    &__close {
+        @include size(30px);
+        position: absolute;
+        display: flex;
+        top: 40%;
+        right: 5%;
+        color: $color-clear;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__icon {
+        @include size(14px);
+        fill: $color-clear;
+    }
+
+    &__button {
+        @include button-reset;
+        transform: translateY(-50%);
+        position: absolute;
+        top: 50%;
+        right: 20px;
+
+        transition: background-color $default-transition;
+        background-color: $c-cookie-button-background-color;
+        color: $color-purple;
+        letter-spacing: .03125rem;
+        font-size: 1rem;
+        padding: 7px 10px;
+        max-width: 180px;
+        margin: 0 50px;
+
+        &:hover {
+            background-color: darken($c-cookie-button-background-color, 20%);
+        }
+    }
+}
+ 

@@ -1,0 +1,16 @@
+{% load wagtailcore_tags %}
+
+{% if forloop.first %}
+    <div class="col-12 mb-3 mb-lg-0 col-lg-8 u-float-left u-portalcard-height-100">
+        {% include_block card with invert_mask=True padding=True title_class='h2' %}
+    </div>
+{% elif forloop.counter0 == 1 %}
+    <div class="col-6 mb-3 col-lg-4 u-float-left u-portalcard-height-50 c-card--odd">
+        {% include_block card with small=True invert_mask=True title_class='h4' %}
+        <div class="u-block-padding"></div>
+    </div>
+{% else %}
+    <div class="col-6 mb-3 col-lg-4 u-float-left u-portalcard-height-50 c-card--even">
+        {% include_block card with small=True title_class='h4' %}
+    </div>
+{% endif %}

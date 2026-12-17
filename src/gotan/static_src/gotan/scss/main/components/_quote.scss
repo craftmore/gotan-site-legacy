@@ -1,0 +1,84 @@
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the Quote component.
+// -----------------------------------------------------------------------------
+
+.c-quote {
+    position: relative;
+
+    &__content {
+        margin-top: 100px;
+        margin-bottom: 30px;
+        background-color: $color-clear;
+        padding: 85px 25px 30px;
+        box-shadow: 0 50px 80px 0 rgba($color-gray, .1);
+    
+        @include media-breakpoint-up(md) {
+            margin-top: 60px;
+            padding: 90px;
+        }
+    
+        @include media-breakpoint-up(xl) {
+            padding: 130px 200px 100px;
+        }
+    }
+
+    &__author {
+        @include position(absolute, -75px null null 50%);
+        @include size(150px);
+        transform: translate(-50%, 0);
+        z-index: map-get($z-index, default);
+
+        @include media-breakpoint-up(md) {
+            @include position(absolute, -30px null null -30px);
+            @include size(200px);
+            transform: translate(0, 0);
+        }
+
+        @include media-breakpoint-up(xl) {
+            @include position(absolute, -60px null null -45px);
+            @include size(250px);
+        }
+    }
+
+    &__author-image {
+        border-radius: 50%;
+        max-width: 100%;
+        height: auto;
+    }
+
+    &__icon {
+        @include size(60px);
+        color: $color-purple;
+
+        @include media-breakpoint-up(md) {
+            @include size(70px);
+        }
+    }
+
+    &__text {
+        color: $color-purple-dark;
+        font-family: $font-stack-heading;
+        @include typeset (h4);
+
+        p {
+            margin: 8px 0 16px;
+        }
+
+        @include media-breakpoint-up(lg) {
+            @include typeset (h3);
+
+            p {
+                margin: 8px 0 36px;
+            }
+        }
+    }
+
+    &__signature-image {
+        max-width: 120px;
+        height: auto;
+
+        @include media-breakpoint-up(md) {
+            max-width: 170px;
+        }
+    }
+}

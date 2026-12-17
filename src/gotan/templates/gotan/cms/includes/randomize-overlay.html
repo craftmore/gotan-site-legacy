@@ -1,0 +1,33 @@
+{% load i18n %}
+
+<div class="modal fade c-modal" id="randomizeModal" tabindex="-1" role="dialog" aria-label="Randomize recipe overlay" aria-hidden="true">
+    <div class="modal-dialog c-modal__dialog" role="document">
+        <div class="modal-content c-modal__content">
+            <div class="modal-body c-modal__body" data-modal-body>
+                <div class="c-modal__splash" data-initial-body>
+                    <h3 class="c-modal__text">{% trans 'We are searching for a nice meal for you...' %}</h3>
+                    <svg class="c-icon c-modal__dice">
+                        <use xlink:href="#sprite-dice" href="#sprite-dice" />
+                    </svg>
+                </div>
+                <div data-new-body></div>
+                <div data-randomize-again class="c-modal__randomize-again mt-lg-3">
+                    <button type="button" data-randomize-button class="c-button c-modal__randomize-button c-button--secondary-yellow u-image-border u-image-border--light">
+                        {% trans 'Randomize meal' %}
+                        <svg class="c-icon c-randomize-block__icon">
+                            <use xlink:href="#sprite-dice" href="#sprite-dice" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-footer c-modal__footer">
+                <button type="button" class="c-modal__close-button" data-dismiss="modal">
+                    {% trans 'Close' %}
+                    <svg class="c-icon c-modal__close">
+                        <use xlink:href="#sprite-close" href="#sprite-close" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

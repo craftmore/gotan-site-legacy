@@ -1,0 +1,76 @@
+@import '~select2/src/scss/core';
+
+
+.select2-container {
+    @include typeset(small);
+    color: var(--color-ink-light);
+    
+    .select2-selection--single {
+        height: 52px;
+        border: 1px solid $color-purple;
+        border-radius: 0;
+        
+        .c-form__group--error & {
+            border: 1px solid $color-red-error;
+        }
+        
+        .select2-selection__rendered {
+            padding-left: 16px;
+            padding-right: 52px;
+            font-family: $font-stack-default;
+            font-size: 16px;
+            line-height: 52px;
+            color: $color-purple-grey;
+        }
+
+        .select2-selection__arrow {
+            width: 52px;
+            height: 52px;
+
+            &::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background-image: url('../assets/images/caret-down.svg');
+                width: 16px;
+                height: 11px;
+                
+                .c-form__group--error & {
+                    background-image: url('../assets/images/caret-down-error.svg');
+                }
+            }
+
+            b {
+                display: none;
+            }
+        }
+    }
+
+    .select2-dropdown {
+        border: 1px solid $color-purple;
+        
+        &--above {
+            border-bottom: 0;
+        }
+
+        &--below {
+            border-top: 0;
+        }
+    }
+
+    .select2-results {
+    
+        &__option {
+            font-family: $font-stack-default;
+            font-size: 16px;
+            color: $color-purple-grey;
+        
+            &--highlighted {
+                background-color: $color-purple !important;
+                color: $color-clear !important;
+            }
+        }
+    }
+} 

@@ -1,0 +1,18 @@
+{% load wagtailimages_tags %}
+
+<div class="c-side-hero{% if layout == 'left' %} c-side-hero--right{% else %} c-side-hero--left{% endif %}" data-sticky-bit>
+    <figure class="c-figure c-side-hero__figure u-mask{% if layout == 'left' %} u-mask--inverted{% endif %}">
+        {% image image fill-800x1000-c80 class="c-figure__image c-side-hero__image" %}
+    </figure>
+
+    <div class="c-side-hero__content d-md-none">
+        {% if subtitle %}
+            <div class="col-auto c-badge c-badge--small d-inline-block u-mask u-mask--button">
+                <h5 class="my-0 u-text-align--center u-text-color--white">{{ subtitle }}</h5>
+            </div>
+        {% endif %}
+        {% if title %}
+            <h1 class="mt-3 l-page__title u-text-color--white">{{ title }}</h1>
+        {% endif %}
+    </div>
+</div>

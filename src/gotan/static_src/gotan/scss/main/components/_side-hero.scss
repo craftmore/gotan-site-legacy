@@ -1,0 +1,85 @@
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the Side Hero component.
+// -----------------------------------------------------------------------------
+
+
+.c-side-hero {
+    height: 500px;
+    margin-bottom: 15px;
+
+    &--right {
+        @include media-breakpoint-up(md) {
+            right: 0;
+            margin-right: -25%;
+        }
+    }
+    
+    &--left {
+        @include media-breakpoint-up(md) {
+            left: 0;
+            margin-left: -25%;
+        }
+    }
+
+    @include media-breakpoint-up(md) {
+        position: absolute;
+        height: 1000px;
+        top: 10px;
+
+        // Dynamic image width based on the container and viewports
+        $container-width: map-get($container-max-widths, md);
+        $column-width: ($container-width * 0.5) - ($grid-gutter-width * 0.5); // col-md-6
+        // viewport - container + column-width
+        width: calc(((100vw - #{$container-width}) / 2) + #{$column-width});
+    }
+
+    @include media-breakpoint-up(xl) {
+        margin-top: -150px;
+    }
+
+    &__figure {
+        height: 100%;
+
+        @include media-breakpoint-up(lg) {
+            margin: 40px;
+        }
+    }
+
+    &__image {
+        .c-side-hero--right & {
+            @include media-breakpoint-up(md) {
+                object-position: top left;
+            }
+        }
+
+        .c-side-hero--left & {
+            @include media-breakpoint-up(md) {
+                object-position: top right;
+            }
+        }
+    }
+
+    &__content {
+        @include position(absolute, 0 0 0 0);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 15px;
+    }
+}
+
+/**
+ * Used as a different placement on the page.
+ * Just to make sure the space gets reserved for the side hero
+ */
+.c-side-hero-spacer {
+    display: none;
+
+    @include media-breakpoint-up(md) {
+        display: block;
+        height: 1000px;
+        margin-bottom: 72px;
+        margin-top: 40px;
+    }
+}

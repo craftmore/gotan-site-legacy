@@ -1,0 +1,40 @@
+{% extends 'gotan/layout.html' %}
+
+{% load app_pages_tags i18n wagtailimages_tags pages_tags %}
+
+{% block content %}
+<style>body {background-color: {{ category.color_code }};}</style>
+<div class="l-page l-page--offset c-product-overview" data-test-id="product-overview">
+    <div class="container">
+        <a href="{% app_page_url "category_list" %}" class="c-button--back">
+            <svg class="c-button--back-icon my-auto mx-auto my-lg-0 ml-lg-0 mr-lg-2" width="14" height="15">
+                <use xlink:href="#sprite-arrow-left" href="#sprite-arrow-left" />
+            </svg>
+            <span class="d-none d-lg-block">{% trans "Back to overview" %}</span>
+        </a>
+    </div>
+    {% trans 'Products' as trans_producten %}
+    {% with category.name|add:' '|add:trans_producten as title %}
+        {% include 'gotan/recipes/includes/text-hero.html' with title=title className="u-text-color--white" %}
+    {% endwith %}
+    <div class="container">
+        <div class="row">
+            {% render_ingredient %}
+            {% for item in object_list %}
+                {% with item.product as product %}
+                <div class="col-6 col-lg-4 c-product-overview__item" data-test-id="product-overview-item">
+                    <a href="{% app_page_url "product_detail" category.slug item.slug %}" class="c-product-overview__button u-mask">
+                        {% image product.last_image width-500 class="c-product-overview__product-image" %}
+                        <h5 class="c-product-overview__item-title">{{ item }}</h5>
+                    </a>
+                </div>
+                {% if forloop.counter == 6 %}
+                    {% render_ingredient %}
+                {% endif %}
+                {% endwith %}
+            {% endfor %}
+        </div>
+    </div>
+    {% render_ingredient %}
+</div>
+{% endblock content %}

@@ -1,0 +1,41 @@
+{% load static wagtailcore_tags wagtailimages_tags %}
+
+<div class="c-storytelling-block" data-test-id="storytelling-component">
+    <div class="col d-none d-lg-block{% if layout == 'left' %} order-lg-last{% else %} order-lg-first{% endif %}"></div>
+    <div class="c-storytelling-content c-storytelling-content--{{layout}}{% if theme %} c-storytelling-content--{{theme}}{% endif %}" data-test-id="storytelling-content">
+        <div class="c-storytelling-image {% if layout == 'left' %}c-storytelling-image--right{% else %}c-storytelling-image--left{% endif %}" data-test-id="storytelling-image">
+            <figure class="c-figure c-storytelling-image__figure u-mask">
+                {% image self.image fill-634x634-c100 class="c-figure__image" %}
+            </figure>
+        </div>
+
+        {% if layout == 'left' %}
+            <img class="c-storytelling-content__shape c-storytelling-content__shape--left" src="{% static 'gotan/assets/images/swirl_blue.png' %}" alt="Blue Swirl" />
+        {% else %}
+            <img class="c-storytelling-content__shape c-storytelling-content__shape--right" src="{% static 'gotan/assets/images/swirl_green.png' %}" alt="Green Swirl" />
+        {% endif %}
+
+        {% if self.subtitle %}
+            <h5 class="c-storytelling-content__subtitle{% if not theme == 'white' %} u-text-color--white{% endif %}">{{ self.subtitle }}</h5>
+        {% endif %}
+
+        <div class="c-storytelling-content__title">
+            {% if not theme == 'white' %}
+                {% include 'gotan/cms/includes/title_with_underline.html' with title=self.title extraClass="u-text-color--white" %}
+            {% else %}
+                {% include 'gotan/cms/includes/title_with_underline.html' with title=self.title extraClass="h3" %}
+            {% endif %}
+        </div>
+
+        <div class="c-storytelling-content__text lead u-opacity-90{% if not theme == 'white' %} u-text-color--white{% endif %}">{{ self.text|richtext }}</div>
+        {% if self.picture_text %}
+            <div class="c-storytelling-content__desc">{{ self.picture_text }}</div>
+        {% endif %}
+
+        {% if self.cta %}
+        <div class="d-flex justify-content-center" data-test-id="storytelling-cta">
+            {% include 'gotan/cms/includes/cta.html' with is_primary=True is_alt=True has_icon=True text=self.cta_text_value link=self.cta.url extraClass="c-storytelling-content__cta" %}
+        </div>
+        {% endif %}
+    </div>
+</div>

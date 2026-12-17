@@ -1,0 +1,97 @@
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the Card component.
+// -----------------------------------------------------------------------------
+
+.c-card-row {
+    @include media-breakpoint-up(lg) {
+        height: 840px;
+    }
+}
+
+.c-card {
+    display: block;
+    position: relative;
+    flex: 0 0 100%;
+    max-width: 100%;
+    height: 100%;
+
+    &__background {
+        height: 100%;
+
+        &::before {
+            width: 100%;
+            height: 100%;
+            // stylelint-disable declaration-no-important
+            background-image: radial-gradient(
+                farthest-corner,
+                rgba($color-dark, 0) 50%,
+                rgba($color-dark, .4) 100%
+            ) !important;
+            // stylelint-enable declaration-no-important
+        }
+    }
+
+    &__body {
+        @include position(absolute, 50% 0 null 0);
+        transform: translate(0, -50%);
+        text-align: center;
+        max-width: 75%;
+        margin: 0 auto;
+
+        &--left {
+            text-align: left;
+        }
+    }
+
+    &__title {
+        transition: color $default-transition;
+        color: $color-heading;
+        hyphens: auto;
+
+        .c-card:hover & {
+            color: $color-primary;
+        }
+    }
+
+    &--even {
+        padding-left: 5px !important; // stylelint-disable-line declaration-no-important
+    }
+
+    &--odd {
+        padding-right: 5px !important; // stylelint-disable-line declaration-no-important
+    }
+
+    &--n-cards-3 {
+        .h2 {
+            @include media-breakpoint-down(lg) {
+                @include typeset(h3);
+            }
+        }
+
+        .h3,
+        .h4 {
+            @include media-breakpoint-down(lg) {
+                @include typeset(h4);
+            }
+        }
+    }
+
+    &--n-cards-4 {
+        .h3,
+        .h4 {
+            @include media-breakpoint-down(lg) {
+                @include typeset(h5);
+            }
+        }
+    }
+
+    &--n-cards-5,
+    &--n-cards-6 {
+        .h3,
+        .h4 {
+            @include media-breakpoint-down(lg) {
+                @include typeset(h5);
+            }
+        }
+    }
+}

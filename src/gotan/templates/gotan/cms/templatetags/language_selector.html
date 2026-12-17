@@ -1,0 +1,33 @@
+{% load static i18n navigation_tags wagtailcore_tags %}
+
+{% if page.get_translations.live|length > 1 %}
+<div class="l-header__language row u-list--unstyled">
+    <h5 close-language>
+        <img src="{% static 'gotan/assets/images/go-tan-globe-icon.png' %}" />
+        {{ page.language.code }}
+    </h5>
+    <div
+        id="language-menu"
+        class="language-dropdown u-mask c-card__background language-closed"
+    >
+        <div class="language-header">
+            <h5 class="col-auto">{% trans 'Language' %}</h5>
+            <button type="button" class="l-header__close" close-language>
+                <svg class="c-icon l-header__close-icon">
+                    <use xlink:href="#sprite-close" href="#sprite-close" />
+                </svg>
+            </button>
+        </div>
+        <ul>
+        {% for translation in page.get_translations.live %}
+            {% get_language_info for translation.locale.language_code as lang %}
+            <li class="pr-0 pr-lg-3 col-auto {% if request.LANGUAGE_CODE == translation.locale.code %}language-active{% endif %}">
+                <a class="language_item lead" href="{% pageurl translation %}">
+                    {{ lang.name_local }}
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endif %}

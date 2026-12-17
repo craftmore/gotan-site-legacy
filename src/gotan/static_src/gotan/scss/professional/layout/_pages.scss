@@ -1,0 +1,7 @@
+.l-page-theme--default .c-badge,
+.l-page-theme--component .c-badge,
+.l-page-theme--story .c-badge,
+.l-page-theme--timeline .c-badge,
+.l-page-theme--recipe-product .c-badge {
+    background-color: $color-purple-dark !important; //stylelint-disable-line declaration-no-important
+}

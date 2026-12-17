@@ -1,0 +1,118 @@
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the Hero component.
+// -----------------------------------------------------------------------------
+
+.c-hero {
+    position: relative;
+    align-items: center;
+    display: flex;
+    height: 780px;
+    margin-bottom: 46px;
+
+    @include media-breakpoint-up(md) {
+        height: 970px;
+        margin-bottom: 62px;
+    }
+
+    &--imgonly {
+        height: 480px;
+
+        @include media-breakpoint-up(lg) {
+            height: 970px;
+        }
+    }
+
+    &--textonly {
+        height: 100%;
+        align-items: start;
+
+        @include media-breakpoint-up(md) {
+            height: 100%;
+        }
+    }
+
+    &__background {
+        @include position(
+            absolute,
+            $component-side-offset-xs $component-side-offset-xs $component-side-offset-xs $component-side-offset-xs
+        );
+
+        @include media-breakpoint-up(xl) {
+            @include position(
+                absolute,
+                $component-side-offset $component-side-offset $component-side-offset $component-side-offset
+            );
+        }
+    }
+
+    &__container {
+        z-index: map-get($z-index, stack);
+        position: relative;
+
+        &--title {
+            margin: 16px 0;
+
+            @include media-breakpoint-up(lg) {
+                margin: 32px 0;
+            }
+        }
+    }
+
+    &__video {
+        z-index: map-get($z-index, video);
+        overflow: hidden;
+        @include position(
+            absolute,
+            $component-side-offset-xs $component-side-offset-xs $component-side-offset-xs $component-side-offset-xs
+        );
+
+        @include media-breakpoint-up(xl) {
+            @include position(
+                absolute,
+                $component-side-offset $component-side-offset $component-side-offset $component-side-offset
+            );
+        }
+    }
+
+    &__video-object {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 50%;
+    }
+
+    &__button {
+        @include position(absolute, null null 64px 50%);
+        transform: translate(-50%, -50%);
+        color: $color-clear;
+        background-color: transparent;
+        border: 0;
+        cursor: pointer;
+        transition: color $default-transition;
+        z-index: map-get($z-index, stack);
+        @include media-breakpoint-up(md) {
+            @include position(absolute, null null 8px 50%);
+        }
+        &:hover {
+            color: $color-primary;
+        }
+    }
+
+    &__button-icon {
+        @include size(60px);
+
+        @include media-breakpoint-up(lg) {
+            @include size(98px);
+        }
+    }
+
+    &__subtitle {
+        @include typeset(h5);
+        text-transform: uppercase;
+        font-family: $font-stack-heading;
+
+        @include media-breakpoint-up(lg) {
+            @include typeset(h4);
+        }
+    }
+}

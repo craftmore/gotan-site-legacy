@@ -1,0 +1,50 @@
+{% extends 'gotan/layout.html' %}
+
+{% load app_pages_tags products_tags i18n wagtailimages_tags pages_tags %}
+
+{% block content %}
+<div class="l-page l-page--offset c-category-overview">
+    {% render_ingredient %}
+    <div class="c-category-overview__page-title">
+        {% include 'gotan/recipes/includes/text-hero.html' with title=self.title %}
+    </div>
+
+    <div class="container" data-test-id="category-overview">
+        <div class="row">
+        {% for category in object_list %}
+            {% get_product_count_for_category category as product_count %}
+            <div class="col-12 col-md-6 col-xl-4">
+                <a
+                    href="{% app_page_url 'product_list' category.slug %}"
+                    class="u-mask c-category-overview__category-item"
+                    style="background-color: {{ category.color_code }};"
+                    data-test-id="category-overview-item"
+                >
+                    <div class="c-category-overview__copy">
+                        <h2 class="c-category-overview__title">{{ category.name }}</h2>
+                        {% if product_count > 1 %}
+                        <p class="c-category-overview__text">
+                            {% blocktranslate %}show {{ product_count }} products{% endblocktranslate %}
+                        </p>
+                        {% elif product_count == 1 %}
+                        <p class="c-category-overview__text">
+                            {% blocktranslate %}show {{ product_count }} product{% endblocktranslate %}
+                        </p>
+                        {% endif %}
+                        <svg class="c-icon c-category-overview__arrow">
+                            <use xlink:href="#sprite-arrow-right" href="#sprite-arrow-right" />
+                        </svg>
+                    </div>
+                    {% image category.image width-500 class="c-category-overview__category-image" %}
+                </a>
+            </div>
+
+            {% if forloop.counter|divisibleby:6 == 1 %}
+                {% render_ingredient %}
+            {% endif %}
+        {% endfor %}
+        </div>
+    </div>
+    {% render_ingredient %}
+</div>
+{% endblock content %}

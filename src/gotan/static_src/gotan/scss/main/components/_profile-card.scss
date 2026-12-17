@@ -1,0 +1,82 @@
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the Profile Card component.
+// -----------------------------------------------------------------------------
+
+.c-profile-card {
+    position: relative;
+
+    &__content {
+        background-color: $color-component-bg;
+        padding: 20px 15px 25px;
+        margin-bottom: 70px;
+        
+        @include media-breakpoint-up(lg) {
+            padding: 20px 25px 30px;
+        }
+
+        @include media-breakpoint-up(xl) {
+            padding: 30px 40px 45px;
+        }
+    }
+
+    &__title {
+        margin-left: 80px;
+
+        @include media-breakpoint-up(xl) {
+            margin-left: 100px;
+            margin-top: 20px;
+        }
+    }
+
+    &__image-container {
+        @include position(absolute, 0 null null 0);
+        @include size(80px);
+        z-index: map-get($z-index, default);
+
+        @include media-breakpoint-up(md) {
+            @include position(absolute, -20px null null -20px);
+            @include size(100px);
+        }
+
+        @include media-breakpoint-up(xl) {
+            @include position(absolute, -30px null null -20px);
+            @include size(140px);
+        }
+    }
+
+    &__image {
+        border-radius: 50%;
+        max-width: 100%;
+        height: auto;
+    }
+
+    &__table {
+        margin: 10px 0;
+    }
+
+    &__table-row {
+        padding-bottom: 3px;
+
+        @include media-breakpoint-up(md) {
+            padding-top: 5px;
+            padding-bottom: 12px;
+        }
+
+        &:nth-child(even) {
+            background-color: rgba($color-purple-dark, .08);
+            border-radius: $odd-border-radius-alt;
+        } 
+    }
+
+    &__table-row-key  {
+        padding-right: 0;
+
+        @include media-breakpoint-up(xl) {
+            padding-left: 25px;
+        }
+    }
+
+    &__table-row-value {
+        margin-left: 0;
+    }
+}

@@ -1,0 +1,25 @@
+{% load wagtailcore_tags wagtailimages_tags %}
+
+<div class="c-qa-block c-qa-block--offset c-qa-block--{{ self.layout }} u-block-margin" data-component="sticky">
+    <div class="container">
+        <div class="row">
+            <div class="col-12{% if self.layout == 'left' %} col-md-6 offset-xl-1 order-md-last{% else %} col-md-6{% endif %}">
+                {% include 'gotan/cms/includes/side_hero.html' with image=self.image layout=self.layout %}
+            </div>
+            <div class="col-12 mt-lg-5{% if self.layout == 'left' %} col-md-6 col-xl-5{% else %} col-md-6 offset-xl-1 col-xl-5{% endif %}">
+                {% include 'gotan/cms/includes/title_with_underline.html' with title=self.title extraClass="u-text-color--purple c-qa-block__title mb-3" %}
+
+                {% if self.intro_text %}
+                <div class="c-qa-block__text lead">
+                    {{ self.intro_text|richtext }}
+                </div>
+                {% endif %}
+
+                {% for item in self.qa_items %}
+                    <div class="h5 c-qa-block__question u-mask u-mask--speech-bubble"><div class="c-qa-block__question-text">{{ item.question }}</div></div>
+                    <div class="c-qa-block__answer u-odd-border-alt--right">{{ item.answer }}</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>

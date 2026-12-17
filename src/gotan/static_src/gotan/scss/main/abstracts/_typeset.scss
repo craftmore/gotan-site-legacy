@@ -1,0 +1,50 @@
+// List of predefined types as defined in our Sketch baseline
+// These variables can be replaced with the contents of our Lukkien Sketch plugin
+// Plugins > Lukkien > Export fonts for development
+$typeset: (
+    h1: (
+        xs: (font-size: 43px, line-height: 43px),
+        md: (font-size: 69px, line-height: 69px),
+        lg: (font-size: 120px, line-height: 120px)
+    ),
+    h2: (
+        xs: (font-size: 38px, line-height: 38px),
+        md: (font-size: 51px, line-height: 51px),
+        lg: (font-size: 60px, line-height: 60px)
+    ),
+    h3: (
+        xs: (font-size: 32px, line-height: 32px),
+        md: (font-size: 38px, line-height: 38px),
+        lg: (font-size: 44px, line-height: 44px)
+    ),
+    h4: (
+        xs: (font-size: 24px, line-height: 28px),
+        md: (font-size: 28px, line-height: 28px),
+        lg: (font-size: 33px, line-height: 33px)
+    ),
+    h5: (
+        xs: (font-size: 16px, line-height: 18px),
+        md: (font-size: 21px, line-height: 26px),
+        lg: (font-size: 24px, line-height: 24px)
+    ),
+    h6: (
+        xs: (font-size: 12px, line-height: 14px),
+        md: (font-size: 14px, line-height: 17px),
+        lg: (font-size: 16px, line-height: 20px)
+    ),
+    paragraph-intro: (
+        xs: (font-size: 18px, line-height: 28px, letter-spacing: .6px),
+        md: (font-size: 21px, line-height: 32px, letter-spacing: .63px),
+        lg: (font-size: 22px, line-height: 32px, letter-spacing: .66px)
+    ),
+    paragraph: (
+        xs: (font-size: 16px, line-height: 24px, letter-spacing: .6px),
+        md: (font-size: 18px, line-height: 28px, letter-spacing: .6px),
+        lg: (font-size: 20px, line-height: 29px, letter-spacing: .67px)
+    ),
+    paragraph-small: (
+        xs: (font-size: 13px, line-height: 19px, letter-spacing: .65px),
+        md: (font-size: 14px, line-height: 22px, letter-spacing: .6px),
+        lg: (font-size: 16px, line-height: 23px, letter-spacing: .69px)
+    )
+);

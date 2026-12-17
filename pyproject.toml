@@ -1,0 +1,51 @@
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "gotan.settings"
+DJANGO_CONFIGURATION = "Tox"
+norecursedirs = [
+    "node_modules",
+    ".tox",
+    ".git"
+]
+django_find_project = "false"
+
+[tool.isort]
+line_length = 119
+multi_line_output = 3
+use_parentheses = true
+balanced_wrapping = true
+include_trailing_comma = true
+known_first_party = ["gotan","tests"]
+skip_glob = [
+    "*/migrations/*"
+]
+
+[tool.coverage.run]
+omit = [
+    "*/migrations/*.py",
+    "*/management/commands/*.py",
+    "*/settings/*.py",
+    "*/urls.py",
+    "*/wsgi.py"
+]
+
+[tool.black]
+line_length = 119
+exclude = '''
+
+(
+  /(
+      \.eggs         # exclude a few common directories in the
+    | \.git          # root of the project
+    | \.hg
+    | \.mypy_cache
+    | \.tox
+    | \.venv
+    | _build
+    | buck-out
+    | build
+    | dist
+  )/
+  | migrations      # Custom directories to exclude in the project.
+  | settings/local.py
+)
+'''

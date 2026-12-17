@@ -1,0 +1,90 @@
+.c-did-you-know {
+    width: 100%;
+
+    @include media-breakpoint-up(xxl) {
+        max-width: 90%;
+    }
+
+    &__block {
+        background-color: $color-purple;
+        background-image: url('../assets/images/did_you_know-bg.png');
+        background-size: contain;
+        padding: 40px;
+        margin-bottom: 32px;
+        height: 100%;
+        z-index: map-get($z-index, default);
+    }
+
+    &__content {
+        max-width: 85%;
+    }
+}
+
+.c-did-you-know-block {
+    position: relative;
+
+    @include media-breakpoint-up(lg) {
+        padding-bottom: 120px;
+    }
+
+    @include media-breakpoint-up(xxl) {
+        padding-bottom: 150px;
+    }
+
+    &__questionmark {
+        position: absolute;
+        top: -5px;
+        right: 10%;
+        font-size: 128px;
+        color: $color-purple;
+        font-family: 'go-tanbold';
+        z-index: 2;
+        
+        @include media-breakpoint-up(lg) {
+            right: 20%;
+        }
+    }
+
+    &__underline {
+        max-width: 300px;
+        margin: 30px auto 0;
+    }
+
+    &__image {
+        position: absolute;
+        bottom: 0;
+        left: 10%;
+        display: none;
+
+        @include media-breakpoint-up(lg) {
+            display: block;
+        }
+
+        img {
+            width: 100%;
+        }
+    }
+
+    &__content {
+        position: relative;
+        width: 100%;
+        padding: 35px;
+        background: $color-clear;
+        text-align: center;
+        
+        // @include media-breakpoint-up(lg) {
+        //     position: absolute;
+        //     top: 0;
+        //     right: 0;
+        // }
+        
+        // @include media-breakpoint-up(xl) {
+        //     right: 10%;
+        //     width: 70%;
+        // }
+
+        .c-button {
+            margin-top: 30px;
+        }
+    }
+}

@@ -1,0 +1,9 @@
+{% load wagtailcore_tags %}
+
+<div class="row">
+    <div class="col-12">
+        {% for child in self %}
+        {% include_block child %}
+        {% endfor %}
+    </div>
+</div>

@@ -1,0 +1,36 @@
+{
+    "rules": {
+        "block-no-empty": true,
+        "color-hex-length": "short",
+        "color-named": "never",
+        "color-no-invalid-hex": true,
+        "declaration-block-no-duplicate-properties": [
+            true,
+            {
+            "ignore": ["consecutive-duplicates"]
+            }
+        ],
+        "declaration-no-important": null,
+        "font-family-name-quotes": "always-unless-keyword",
+        "function-calc-no-unspaced-operator": true,
+        "function-linear-gradient-no-nonstandard-direction": true,
+        "function-name-case": "lower",
+        "function-url-quotes": "always",
+        "keyframe-declaration-no-important": true,
+        "length-zero-no-unit": true,
+        "max-nesting-depth": 6,
+        "media-feature-name-no-vendor-prefix": true,
+        "no-duplicate-selectors": true,
+        "no-unknown-animations": true,
+        "property-no-unknown": true,
+        "property-no-vendor-prefix": true,
+        "selector-pseudo-element-colon-notation": "double",
+        "shorthand-property-no-redundant-values": true,
+        "string-no-newline": true,
+        "time-min-milliseconds": 100,
+        "unit-no-unknown": true,
+        "value-keyword-case": null,
+        "value-no-vendor-prefix": true
+    }
+}
+  

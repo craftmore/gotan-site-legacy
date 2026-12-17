@@ -1,0 +1,12 @@
+{% extends "formation/blocks/base_field.html" %}
+{% load i18n %}
+
+{% block input_tag %}
+<div class="c-upload" data-component="upload">
+    <div class="c-upload__field" data-field>
+        <div class="c-upload__file" data-file>{% if field_value %}{{ field_value }}{% elif self.placeholder %}{{ self.placeholder }}{% endif %}</div>
+        <div class="c-upload__btn c-btn c-btn--grey-normal">{% trans 'Select file' %}</div>
+    </div>
+    <input id="{{ field_id }}" name="{{ self.name }}" value="{{ field_value }}" type="file" data-input />
+</div>
+{% endblock %}

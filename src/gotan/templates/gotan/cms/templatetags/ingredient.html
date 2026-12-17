@@ -1,0 +1,8 @@
+{% load wagtailimages_tags %}
+
+{% image ingredient.image max-400x400 as ingredient_image %}
+<div class="c-ingredient">
+    <div class="c-ingredient__container c-ingredient__container--{{ classes|random }}{% if is_small %} c-ingredient__container--small{% endif %}">
+        <img src="{{ ingredient_image.url }}" class="c-ingredient__image" alt="{{ ingredient.name }}" />
+    </div>
+</div>

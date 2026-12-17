@@ -1,0 +1,55 @@
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the pages of the site/application.
+// -----------------------------------------------------------------------------
+
+.l-page {
+    padding-bottom: 75px;
+
+    @include media-breakpoint-up(xl) {
+        padding-bottom: 150px;
+    }
+
+    &--offset {
+        padding-top: 50px;
+
+        @include media-breakpoint-up(md) {
+            padding-top: 60px;
+        }
+    }
+
+    &__title {
+        @include media-breakpoint-up(lg) {
+            font-size: 75px;
+            line-height: 75px;
+        }
+    }
+
+    &__label {
+        background-color: $color-blue;
+        display: inline-block;
+        padding: 10px;
+    }
+}
+
+.l-page-theme {
+    &--default {
+        .c-badge {
+            background-color: $color-blue;
+        }
+    }
+    &--component {
+        .c-badge {
+            background-color: $color-yellow;
+        }
+    }
+    &--story {
+        .c-badge {
+            background-color: $color-orange;
+        }
+    }
+    &--recipe-product {
+        .c-badge {
+            background-color: $color-green;
+        }
+    }
+}

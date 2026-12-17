@@ -1,0 +1,10 @@
+{% extends 'gotan/layout.html' %}
+{% load wagtailcore_tags static %}
+{% load pages_tags %}
+
+{% block content %}
+    {% for child in self.content %}
+        {% include_block child with block_id=child.id %}
+        {% render_ingredient %}
+    {% endfor %}
+{% endblock content %}

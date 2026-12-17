@@ -1,0 +1,15 @@
+sent contact form
+
+
+name: {{ name }}
+
+email: {{ email }}
+
+{% for field, value in additional_fields.items %}
+{{ field }}: {{ value }}
+{% endfor %}
+
+{% if uploaded_files %}files:
+
+{% for k, v in uploaded_files.items %}{{ k }}: {{ v }}{% endfor %}
+{% endif %}

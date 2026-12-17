@@ -1,0 +1,10 @@
+{
+    "presets": ["@babel/preset-env"],
+    "plugins": [
+        ["module-resolver", {
+            "root": ["./src/gotan/static_src/gotan/js"]
+        }],
+        ["@babel/plugin-proposal-export-default-from"]
+    ]
+}
+  

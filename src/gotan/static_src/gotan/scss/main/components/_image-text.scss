@@ -1,0 +1,12 @@
+.c-image-text {
+
+    &__subtitle {
+        margin-bottom: 25px;
+    }
+
+    &__text{
+        @include typeset(paragraph-intro);
+    }
+
+}
+

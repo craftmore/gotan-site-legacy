@@ -1,0 +1,43 @@
+$ingredient-offset-top: 0;
+$ingredient-offset-side: -140px;
+$ingredient-offset-side-xl: -110px;
+$ingredient-position: absolute;
+
+.c-ingredient {
+    position: relative;
+    top: -200px;
+    z-index: -1;
+
+    &__container {
+        pointer-events: none;
+        transform: scale3d(.25, .25, .25);
+        @include position($ingredient-position, $ingredient-offset-top auto null $ingredient-offset-side);
+        z-index: map-get($z-index, ingredient);
+    
+        @include media-breakpoint-up(md) {
+            transform: scale3d(.5, .5, .5);
+        }
+    
+        @include media-breakpoint-up(xl) {
+            transform: scale3d(1, 1, 1);
+            @include position($ingredient-position, $ingredient-offset-top auto null $ingredient-offset-side-xl);
+        }
+    
+        &--small {
+            @include media-breakpoint-up(xl) {
+                transform: scale3d(.75, .75, .75);
+            }
+        }
+    
+        &--middle {
+            @include position($ingredient-position, $ingredient-offset-top auto auto 45%);
+        }
+    
+        &--right {
+            @include position($ingredient-position, $ingredient-offset-top $ingredient-offset-side null auto);
+            @include media-breakpoint-up(xl) {
+                @include position($ingredient-position, $ingredient-offset-top $ingredient-offset-side-xl null auto);
+            }
+        }
+    }
+}

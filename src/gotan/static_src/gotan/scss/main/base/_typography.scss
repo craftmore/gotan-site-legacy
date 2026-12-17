@@ -1,0 +1,57 @@
+// Basic typography style for copy text
+body {
+    @include typeset(paragraph);
+    font-family: $font-stack-default;
+}
+
+h1,
+.h1,
+h2,
+.h2,
+h3,
+.h3,
+h4,
+.h4,
+h5,
+.h5,
+h6,
+.h6 {
+    font-family: $font-stack-heading;
+    text-shadow: $default-text-shadow;
+    color: $color-purple-dark;
+}
+
+h1,
+.h1 {
+    @include typeset(h1);
+}
+
+h2,
+.h2 {
+    @include typeset(h2);
+}
+
+h3,
+.h3 {
+    @include typeset(h3);
+}
+
+h4,
+.h4 {
+    @include typeset(h4);
+}
+
+h5,
+.h5 {
+    @include typeset(h5);
+}
+
+.lead {
+    @include typeset(paragraph-intro);
+}
+
+small,
+.small {
+    @include typeset(paragraph-small);
+    font-weight: normal;
+}

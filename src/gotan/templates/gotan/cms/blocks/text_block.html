@@ -1,0 +1,25 @@
+<div class="container u-block-margin">
+    <div class="{% if not no_padding %}c-text-block{% endif %} {{ self.layout }}" data-test-id="text-block">
+        <div class="row">
+            <div class="col-12{% if self.layout == 'two_column' %} col-md-6{% endif %}" data-test-id="text-block-title">
+                {% if self.title %}
+                {% include 'gotan/cms/includes/title_with_underline.html' with title=self.title %}
+                {% endif %}
+            </div>
+            <div class="col-12 lead {% if self.layout == 'two_column' %} col-md-6{% endif %}" data-test-id="text-block-text">
+                <div class="c-text-block__content">{{ self.text }}</div>
+
+                {% if self.cta %}
+                <div class="{% if self.layout == 'two_column' %}c-text-block__cta {% else %}mt-2{% endif %}"  data-test-id="text-block-cta">
+                    {% include 'gotan/cms/includes/cta.html' with is_primary=True has_icon=True text=self.cta_text_value link=self.cta.url %}
+                </div>
+                {% endif %}
+                {% if self.cta_external_url %}
+                <div class="{% if self.layout == 'two_column' %}c-text-block__cta {% else %}mt-2{% endif %}"  data-test-id="text-block-cta">
+                    {% include 'gotan/cms/includes/cta.html' with is_primary=True is_external=True has_icon=True text=self.cta_text_value link=self.cta_external_url %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>

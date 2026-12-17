@@ -1,0 +1,40 @@
+{% load static navigation_tags i18n %}
+
+<header class="l-header sn-nav-wrapper" data-menu>
+    <div class="l-header__content">
+        {% include 'gotan/cms/includes/menu_header.html' %}
+
+        {# Desktop menu #}
+        <nav class="container-fluid l-header__nav">
+            {% if primary %}
+                <ul class="row l-header__nav-ul1 u-list--unstyled">
+                    {% for element in primary %}
+                        <li class="l-header__list-col">
+                            <a class="l-header__list-l1 u-text-color--white" href="{{ element.page.url }}" data-target="menu-list-{{ element.page.pk }}">{{ element.page.title }}</a>
+                            {% if element.children %}
+                                <ul class="l-header__nav-ul2 u-list--unstyled" id="menu-list-{{ element.page.pk }}">
+                                    {% for child in element.children %}
+                                    <li class="l-header__nav-l2">
+                                        <a class="l-header__list-l2 u-text-color--white" href="{{ child.page.url }}" data-target="menu-list-{{ child.page.pk }}">{{ child.page.title }}</a>
+                                        {% if child.children %}
+                                        <ul class="l-header__nav-ul3 u-list--unstyled" id="menu-list-{{ element.page.pk }}">
+                                            {% for subchild in child.children %}
+                                            <li>
+                                                <a class="l-header__list-l3 u-text-color--white" href="{{ subchild.page.url }}" data-target="menu-list-{{ subchild.page.pk }}">{{ subchild.page.title }}</a>
+                                            </li>
+                                            {% endfor %}
+                                        </ul>
+                                        {% endif %}
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+{% include 'gotan/cms/includes/mobile_menu.html' %}

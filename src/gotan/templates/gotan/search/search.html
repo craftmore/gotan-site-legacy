@@ -1,0 +1,73 @@
+{% extends "gotan/layout.html" %}
+{% load i18n static class_name pages_tags wagtailcore_tags wagtailimages_tags %}
+
+{% block content %}
+
+<div class="l-page l-page--offset c-search">
+    <div class="c-search__title">
+        {% include "gotan/recipes/includes/text-hero.html" with title=self.title %}
+    </div>
+
+    {% render_ingredient %}
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <form method="GET" class="c-search__form" action=".">
+                    <input
+                        type="text"
+                        name="q"
+                        data-toggle="popover"
+                        data-placement="bottom"
+                        data-content="{% trans 'Press enter to search' %}"
+                        placeholder="{% trans 'Search...' %}"
+                        title=""
+                        autofocus="autofocus"
+                        value=""
+                        class="c-input c-input--search c-search__input u-image-border" />
+                    <button class="c-search__button c-search__button--clear">
+                        <svg class="c-icon c-search__button-icon">
+                            <use xlink:href="#sprite-close" href="#sprite-close" />
+                        </svg>
+                    </button>
+                    <button class="c-search__button c-search__button--search" type="submit">
+                        <svg class="c-icon c-search__button-icon c-search__button-icon--search">
+                            <use xlink:href="#sprite-magnify" href="#sprite-magnify" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+            {% if results %}
+                <h4 class="my-3">{{ results|length }} {% trans "Results found" %}</h4>
+                <div class="c-search__result-list" data-component="collapse">
+                    {% for result in results %}
+                        {% if result.type != "Faq item" %}
+                            <a href="{{ result.url }}">
+                                <div class="c-search__result-item u-mask">
+                                    <h5 class="c-search__result-item-title">{{ result.title }}</h5>
+                                    <p class="c-search__result-item-text">{{ result.search_description|richtext }}</p>
+                                </div>
+                            </a>
+                        {% else %}
+                            <div>
+                                <div class="c-search__result-item u-mask" data-target="#collapse_{{ forloop.counter0 }}">
+                                    <h5 class="c-search__result-item-title">{{ result.title }}</h5>
+                                    {{ result.answer|richtext }}
+                                </div>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            {% else %}
+                <h4>{% trans "No results found" %}</h4>
+            {% endif %}
+            </div>
+        </div>
+    </div>
+    {% render_ingredient %}
+</div>
+
+{% endblock content %}

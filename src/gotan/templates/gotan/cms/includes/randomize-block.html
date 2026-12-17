@@ -1,0 +1,19 @@
+{% load i18n %}
+
+<div data-component="randomize">
+    <div class="c-randomize-block u-block-margin u-odd-border">
+        <h3 class="mt-0 mb-md-0 c-randomize-block__title">Hey ho, let's '<span class="u-text-color--yellow">GO</span>'</h3>
+        <form class="c-form" action="/api/random-recipes/" method="post" data-form novalidate>
+            {% csrf_token %}
+            <input type="hidden" name="pk" value="{{ self.pk }}" />
+            <button type="submit" class="c-button c-button--secondary-clear u-image-border u-image-border--yellow c-randomize-block__btn">
+                {% trans 'Randomize meal' %}
+                <svg class="c-icon c-randomize-block__icon">
+                    <use xlink:href="#sprite-dice" href="#sprite-dice" />
+                </svg>
+            </button>
+        </form>
+    </div>
+
+    {% include 'gotan/cms/includes/randomize-overlay.html' %}
+</div>

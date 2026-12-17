@@ -1,0 +1,27 @@
+{% load static i18n navigation_tags wagtailcore_tags %}
+
+<div class="container-fluid l-header__top">
+    <div class="row">
+        <div class="col">
+            <a href="{% pageurl page.get_site.root_page.localized %}" title="Go-Tan Home" class="l-header__image-wrapper">
+                <img class="l-header__image u-image-fluid{% if hide_image %} u-invisible{% endif %}" src="{% static 'gotan/assets/images/han_go_profile.png' %}" alt="Han Go Image" />
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="l-header__toolbar">
+    {% render_language_selector %}
+    {% if search_page %}
+        <a class="l-header__search" href="{{ search_page.url }}" title="{{ search_page.title }}" aria-label="{% trans 'Search' %}">
+            <svg class="c-icon l-header__search-icon">
+                <use xlink:href="#sprite-search" href="#sprite-search" />
+            </svg>
+        </a>
+    {% endif %}
+    <button type="button" class="l-header__close" aria-label="{% trans 'Close menu' %}" data-close>
+        <svg class="c-icon l-header__close-icon">
+            <use xlink:href="#sprite-close" href="#sprite-close" />
+        </svg>
+    </button>
+</div>

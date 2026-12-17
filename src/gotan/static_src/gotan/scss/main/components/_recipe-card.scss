@@ -1,0 +1,130 @@
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the Recipe Card component.
+// -----------------------------------------------------------------------------
+
+.c-recipe-card {
+    display: block;
+    flex: 1 0 0%;
+    max-width: 100%;
+    height: 100%;
+    position: relative;
+    margin-bottom: $grid-gutter-width*0.5;
+
+    @include media-breakpoint-up(lg) {
+        margin-bottom: 0;
+    }
+
+    &--move-down:nth-child(2) {
+        @include media-breakpoint-up(lg) {
+            margin-top: 20px;
+        }
+    }
+
+    &__content {
+        transition: bottom $default-transition;
+        @include position(absolute, null 0 0 0);
+        padding: 30px;
+        z-index: map-get($z-index, default);
+
+        .c-recipe-card:hover & {
+            @include position(absolute, null 0 20px 0);
+        }
+    }
+
+    &__recipe-label {
+        background-color: $color-blue;
+        display: inline-block;
+        padding: 10px;
+
+        &--default {
+            background-color: $color-blue;
+        }
+
+        &--component {
+            background-color: $color-yellow;
+        }
+
+        &--story {
+            background-color: $color-orange;
+        }
+
+        &--recipe-product {
+            background-color: $color-green;
+        }
+    }
+
+    &__title {
+        text-shadow: $default-text-shadow;
+        margin-bottom: 42px;
+        max-width: 85%;
+
+        font-size: 1.5rem;
+        line-height: 1.75rem;
+
+        @include media-breakpoint-up(sm) {
+            font-size: .75rem;
+            line-height: 1rem;
+        }
+
+        @include media-breakpoint-up(lg) {
+            font-size: 2rem;
+            line-height: 2.25rem;
+        }
+
+        @include media-breakpoint-up(xl) {
+            @include typeset(h3);
+        }
+    }
+
+    &__preparation {
+        display: flex;
+        align-items: center;
+        color: $color-clear-alt;
+
+        &-container {
+            display: flex;
+            flex-direction: column;
+
+            @include media-breakpoint-up(xxl) {
+                flex-direction: row;
+            }
+        }
+    }
+
+    &__preparation-label {
+        color: $color-clear-alt;
+        margin-left: 10px;
+
+        font-size: 1.5rem;
+        line-height: 1.75rem;
+
+        @include media-breakpoint-up(lg) {
+            font-size: 1.25rem;
+            line-height: 1.5rem;
+        }
+
+        @include media-breakpoint-up(xl) {
+            @include typeset(h5);
+        }
+    }
+
+    &__preparation-icon {
+        @include size(18px);
+
+        @include media-breakpoint-up(lg) {
+            @include size(24px);
+        }
+    }
+
+    &__arrow {
+        width: 42px;
+        height: 18px;
+        transform: scale(0);
+        transition: transform $default-transition;
+
+        .c-recipe-card:hover & {
+            margin-top: 15px;
+            transform: scale(1);
+        }
+    }
+}

@@ -1,0 +1,209 @@
+.l-header__toolbar {
+    align-items: flex-start;
+    align-items: center;
+    right: 30px;
+    
+    @include media-breakpoint-up(lg) {
+        right: 50px;
+    }
+
+    h5 {
+        display: flex;
+        color: $color-clear;
+        margin: 0;
+        cursor: pointer;
+        align-items: center;
+
+        img {
+            width: 20px;
+            height: 20px;
+            
+            @include media-breakpoint-up(lg) {
+                width: 30px;
+                height: 30px;
+            }
+        }
+    }
+
+    .l-header__language {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .language-dropdown {
+        position: absolute;
+        top: 100%;
+        height: auto;
+        padding: 1rem 1rem 1rem .6rem;
+        margin: 20px -200px 0 0;
+        background-color: rgba($color: $color-component-bg, $alpha: .98);
+        visibility: visible;
+        transition: visibility .3s, opacity .2s ease-in-out;
+        z-index: 11;
+        transform: translateX(-50%);
+        
+        @include media-breakpoint-up(lg) {
+            padding: 2.4rem 2.4rem 2.4rem 2rem;
+        }
+
+        .language-header {
+            display: flex;
+            justify-content: space-between;
+
+            h5 {
+                display: flex;
+                justify-content: center;
+                cursor: default;
+                color: $color-purple-dark;
+                margin-top: 0;
+                margin-bottom: 1rem;
+            }
+
+            .l-header__close {
+                margin-top: -4px;
+            }
+
+            .l-header__close-icon {
+                color: $color-purple-dark;
+                width: 25px;
+            }
+        }
+
+        .language-active {
+            background-image: url('../assets/images/active_language_background.svg');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: 1px 13px; 
+            display: inline-block;
+            padding: .4rem .6rem .3rem .5rem;
+            margin-left: 4px;
+            min-width: 45%;
+
+            a {
+                font-weight: 700;
+                color: $color-clear;
+            }
+        }
+
+        ul {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+
+        a {
+            display: inline-block;
+            padding: .4rem .6rem 0 .5rem;
+            color: $color-purple-grey;
+            font-size: 700;
+            font-family: 'fira_sans_condensedregular', 'Lato', sans-serif;
+            text-transform: capitalize;
+        }
+    }
+
+    .l-header__search {
+        align-items: flex-start;
+    }
+
+    .l-header__close {
+        align-items: flex-start;
+        padding: 0;
+    }
+}
+
+.language-closed {
+    opacity: 0;
+    visibility: hidden;
+    transition: visibility .3s, opacity .2s ease-in-out;
+    display: none;
+}
+
+@media only screen and (max-width: 1024px) {
+    .l-header__toolbar {
+
+        .language-dropdown {
+
+            .language-header {
+                margin-right: 0;
+
+                .l-header__close{
+                    margin-top: 2px;
+                }
+            }
+
+            h5 {
+                cursor: default;
+                color: $color-purple-dark;
+                margin-top: 0;
+                margin-bottom: 1rem;
+            }
+
+            a {
+                color: $color-purple-grey;
+                font-size: 700;
+                font-family: 'fira_sans_condensedregular', 'Lato', sans-serif;
+            }
+        }
+    }
+
+    h5 {
+        margin-top: 0;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .l-header__toolbar {
+        right: 30px;
+
+        .l-header__language{
+            min-width: 0;
+        }
+
+        .language-dropdown {
+            position: fixed;
+            top: 100px;
+            left: 16px;
+            min-width: 94vw;
+            max-height: 40rem;
+            height: auto;
+            margin: 1rem 0 0;
+            transform: none;
+
+
+            .language-header {
+                justify-content: space-between;
+                
+                h5 {
+                    cursor: default;
+                    margin-top: 0;
+                    margin-bottom: 1rem;
+                }
+
+                .l-header__close{
+                    width: 25px;
+                    margin-top: -3px;
+                }
+            }
+
+            .language-active{
+                background-position: 1px 10px;
+            }
+            
+            a {
+                font-size: 1.25rem;
+                padding-bottom: .25rem;
+            }
+        }
+        .n-visible {
+            visibility: hidden;
+        }
+    }
+
+    h5 {
+        margin: 0;
+    }
+
+    .l-header__search {
+        margin-left: 0;
+    }
+}

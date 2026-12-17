@@ -1,0 +1,22 @@
+{% load wagtailimages_tags %}
+
+<a href="{{ self.page.url }}" class="c-card{% if padding %} u-block-padding{% endif %} c-card--n-cards-{{ count }}" title="{{ self.title|default:self.page.title }}">
+    <figure class="c-figure c-card__background u-mask{% if invert_mask %} u-mask--inverted{% endif %}">
+        {% if is_landscape %}
+            {% image self.image fill-600x300-c100 class="c-figure__image d-lg-none" %}
+            {% image self.image fill-576x840-c100 class="c-figure__image d-none d-lg-block" %}
+        {% else %}
+            {% image self.image fill-940x800-c80 class="c-figure__image" %}
+        {% endif %}
+    </figure>
+    <div class="c-card__body">
+        <h2 class="c-card__title{% if title_class %} {{ title_class }}{% endif %}">{{ self.title|default:self.page.title }}</h2>
+        {% comment %} {% if small %}
+        <h4 class="c-card__title">{{ self.title|default:self.page.title }}</h4>
+        {% elif medium %}
+        <h3 class="c-card__title">{{ self.title|default:self.page.title }}</h3>
+        {% else %}
+        <h2 class="c-card__title">{{ self.title|default:self.page.title }}</h2>
+        {% endif %} {% endcomment %}
+    </div>
+</a>

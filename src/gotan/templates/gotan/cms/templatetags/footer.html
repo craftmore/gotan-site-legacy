@@ -1,0 +1,36 @@
+{% load wagtailcore_tags wagtailimages_tags %}
+
+{% if footer.newsletter %}
+    {% include 'gotan/cms/blocks/newsletter.html' %}
+{% endif %}
+
+<footer class="l-footer">
+    {% if not footer.newsletter %}
+        <svg class="c-icon l-footer__border">
+            <use xlink:href="#sprite-footer-border" />
+        </svg>
+    {% else %}
+        <svg class="c-icon c-newsletter__border">
+            <use xlink:href="#sprite-newsletter-border" />
+        </svg>
+    {% endif %}
+
+    {% image footer.logo max-155x220 class="l-footer__logo" %}
+    <div class="container">
+        <div class="row l-footer__content" data-test-id="footer-content">
+            {% for child in footer.content %}
+                {% include_block child with block_id=child.id %}
+            {% endfor %}
+        </div>
+        <div class="row justify-content-center l-footer__legal" data-test-id="footer-legal">
+            <div class="col-12 col-md-auto mb-3 mb-md-0 u-text-align--center" data-test-id="footer-legal-links">
+                {% for link in footer.legal_links %}
+                    <a class="l-footer__legal-link col-auto" href="{{ link.value.page.url }}">{{ link.value.link_text_value }}</a>
+                {% endfor %}
+            </div>
+            <div class="col-12 col-md-auto u-text-align--center u-text-color--purple-grey" data-test-id="footer-legal-copyright">
+                <span class="ml-md-5 l-footer__copyright">Copyright {% now "Y" %} Go-Tan</span>
+            </div>
+        </div>
+    </div>
+</footer>

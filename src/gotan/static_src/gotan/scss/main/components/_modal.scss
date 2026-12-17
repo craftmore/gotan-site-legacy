@@ -1,0 +1,86 @@
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the Modal component.
+// -----------------------------------------------------------------------------
+
+.c-modal {
+    &__dialog {
+        margin: 0;
+        height: 100vh;
+        top: 0;
+        position: absolute;
+
+        @include media-breakpoint-up(sm) {
+            margin: 0;
+            height: 100vh;
+        }
+    }
+
+    &__content {
+        background: $container-mobile-bg;
+        background-size: cover;
+
+        @include media-breakpoint-up(sm) {
+            background: $container-bg;
+        }
+
+        height: 100vh;
+        overflow-y: scroll;
+        margin-left: -20px;
+        width: calc(100vw + 40px);
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    &__splash {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    &__text {
+        color: $color-clear;
+        text-align: center;
+    }
+
+    &__footer {
+        border-top: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    &__close-button {
+        @include typeset(h6);
+        font-family: $font-stack-heading;
+        color: $color-clear;
+        background-color: transparent;
+        border: 0;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+
+        &:hover {
+            color: $color-purple-dark;
+        }
+    }
+
+    &__close {
+        @include size(20px);
+        margin-left: 10px;
+    }
+
+    &__randomize-button {
+        @include media-breakpoint-up(xl) {
+            padding: 15px;
+        }
+    }
+
+    &__randomize-again {
+        display: none;
+        text-align: center;
+    }
+}

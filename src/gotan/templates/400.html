@@ -1,0 +1,12 @@
+{% extends "base_error.html" %}
+{% load static %}
+
+{% block error_context %}
+    <div class="my-auto c-error__text">
+        <div class="col-auto">4</div>
+        <div class="col-5 col-md-6 col-lg-auto">
+            <img src="{% static 'gotan/assets/images/HanError404zero.gif' %}" alt="0" class="u-image-fluid" />
+        </div>
+        <div class="col-auto">0</div>
+    </div>
+{% endblock %}

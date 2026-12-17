@@ -1,0 +1,95 @@
+.c-category-overview {
+
+    &__category-item {
+        position: relative;
+        display: flex;
+        width: 100%;
+        height: 300px;
+        padding: 40px 20px;
+        margin: 10px 0;
+        overflow: hidden;
+        box-shadow: $default-box-shadow;
+        background-image: url('../assets/images/category-stamp.png');
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-size: 50% 80%;
+        transition: margin-left $default-transition;
+
+        @include media-breakpoint-up(lg) {
+            height: 365px;
+            background-size: 90% 60%;
+            margin: 20px 0;
+        }
+
+        &:hover {
+            .c-category-overview__arrow {
+                transform: scale(1);
+            }
+        }
+    }
+
+    &__page-title {
+        margin: 0 auto;
+        
+        @include media-breakpoint-up(md) {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        @include media-breakpoint-up(xl) {
+            max-width: 50%;
+            margin: 0 auto;
+        }
+    }
+
+    &__copy {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+    }
+
+    &__title {
+        @include typeset(h3);
+        margin-top: 0;
+        margin-bottom: 10px;
+        color: $color-clear;
+        transition: margin-right $default-transition;
+    
+        @include media-breakpoint-up(xl) {
+            @include typeset(h3);
+        }
+    }
+
+    &__text {
+        margin: 0 0 10px;
+        font-family: $font-stack-heading;
+        color: $color-clear;
+    }
+
+    &__category-image {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: opacity .3s ease-in-out;
+    }
+
+    &--next {
+        display: flex;
+        flex-direction: row;
+    }
+
+    &__arrow {
+        width: 42px;
+        height: 18px;
+        fill: $color-clear;
+        transform: scale(0);
+        transition: transform $default-transition;
+    }
+}

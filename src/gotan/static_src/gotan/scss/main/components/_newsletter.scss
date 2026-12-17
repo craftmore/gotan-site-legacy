@@ -1,0 +1,61 @@
+.c-newsletter {
+    height: 435px;
+    position: relative;
+    background-color: $color-purple-dark;
+    text-align: center;
+
+    @include media-breakpoint-up(md) {
+        height: 455px;
+        text-align: left;
+    }
+
+    &__border {
+        width: 100%;
+        height: 20px;
+        @include position(absolute, 0 0 null 0);
+        transform: rotate(180deg);
+        background-color: $color-purple-dark;
+    }
+
+    &__container {
+        @include vertical-align(relative);
+    }
+
+    &__button,
+    &__input {
+        width: 100%;
+    }
+
+    &__button {
+        justify-content: flex-start;
+        padding-left: 40px;
+        max-height: 65px;
+
+        @include media-breakpoint-up(lg) {
+            width: auto;
+            margin-left: 30px;
+        }
+    }
+
+    &__input {
+        @include media-breakpoint-up(lg) {
+            width: 63%;
+        }
+    }
+
+    &__form {
+        @include vertical-align(relative);
+        margin-bottom: 35px;
+    }
+
+    &__form-row {
+        display: flex;
+        flex-direction: column;
+
+        @include media-breakpoint-up(lg) {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+        }
+    }
+}

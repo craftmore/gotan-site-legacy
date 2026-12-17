@@ -1,0 +1,17 @@
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the Badge component.
+// -----------------------------------------------------------------------------
+
+.c-badge {
+    padding: 10px $grid-gutter-width*0.5;
+
+    @include media-breakpoint-up(lg) {
+        padding: 20px 40px;
+    }
+
+    &--small {
+        @include media-breakpoint-up(lg) {
+            padding: 15px 30px;
+        }
+    }
+}

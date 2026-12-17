@@ -1,0 +1,37 @@
+{% load i18n pages_tags %}
+
+{% if queryset.paginator.num_pages > 1 %}
+<div class="c-pagination">
+    <div class="c-pagination__item">
+        <a class="c-pagination__link c-pagination__link--controls c-pagination__link--previous u-image-border{% if not queryset.has_previous %} disabled{% endif %}" href="{% if queryset.has_previous %}{% replace_url_param 'page' queryset.previous_page_number %}{% else %}{% replace_url_param 'page' 1 %}{% endif %}{% if anchor %}#{{ anchor }}{% endif %}" {% if not queryset.has_previous %} tabindex="-1"{% endif %} title="{% trans 'Previous page' %}" data-page="previous">
+            <svg class="c-icon c-pagination__icon"><use xlink:href="#sprite-arrow-left" href="#sprite-arrow-left" /></svg>
+        </a>
+    </div>
+
+    <ul class="c-pagination__link-row u-list--unstyled">
+        {% if queryset.show_first %}
+            <li class="c-pagination__item">
+                <a class="c-pagination__link c-pagination__link--num u-mask u-mask--button" href="{% replace_url_param 'page' 1 %}{% if anchor %}#{{ anchor }}{% endif %}" title="1" data-page="1">1</a>
+            </li>
+            <li class="c-pagination__spacer" tabindex="-1">...</li>
+        {% endif %}
+        {% for page_number in queryset.page_range %}
+            <li class="c-pagination__page-num">
+                <a class="c-pagination__link c-pagination__link--num u-mask u-mask--button{% if queryset.number == page_number %} c-pagination__link--current{% endif %}" href="{% replace_url_param 'page' page_number %}{% if anchor %}#{{ anchor }}{% endif %}" title="{{ page_number }}" data-page="{{ page_number }}">{{ page_number }}</a>
+            </li>
+        {% endfor %}
+        {% if queryset.show_last %}
+            <li class="c-pagination__spacer" tabindex="-1">...</li>
+            <li class="c-pagination__item">
+                <a class="c-pagination__link c-pagination__link--num u-mask u-mask--button" href="{% replace_url_param 'page' queryset.num_pages %}{% if anchor %}#{{ anchor }}{% endif %}" title="{{ queryset.paginator.num_pages }}" data-page="{{ queryset.num_pages }}">{{ queryset.paginator.num_pages }}</a>
+            </li>
+        {% endif %}
+    </ul>
+
+    <div class="c-pagination__item">
+        <a class="c-pagination__link c-pagination__link--controls c-pagination__link--next u-image-border{% if not queryset.has_next %} disabled{% endif %}" href="{% if queryset.has_next %}{% replace_url_param 'page' queryset.next_page_number %}{% else %}?page={{ queryset.paginator.num_pages }}{% endif %}{% if anchor %}#{{ anchor }}{% endif %}" {% if not queryset.has_next %} tabindex="-1"{% endif %} title="{% trans 'Next page' %}" data-page="next">
+            <svg class="c-icon c-pagination__icon"><use xlink:href="#sprite-arrow-right" href="#sprite-arrow-right" /></svg>
+        </a>
+    </div>
+</div>
+{% endif %}

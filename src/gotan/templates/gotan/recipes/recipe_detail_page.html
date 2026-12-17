@@ -1,0 +1,108 @@
+{% extends 'gotan/layout.html' %}
+{% load wagtailcore_tags static wagtailimages_tags i18n wagtailembeds_tags %}
+
+{% block extra-meta-tags %}
+<!-- Start of Food Influencers United code -->
+<script async src="https://cdn.foodinfluencersunited.nl/r2b.js"></script>
+<!-- End of Food Influencers United code -->
+{% endblock %}
+
+{% block content %}
+
+{% include 'gotan/cms/includes/image_hero.html' with people_count=self.persons minute_count=self.duration %}
+{% include 'gotan/cms/blocks/recipe_preparation_ingredient.html' with title=self.preparation_title text=self.preparation ingredients_title=self.ingredients_title %}
+
+{% if self.video_url %}
+    {% if self.video_title %}
+        <div class="col-12 mb-5 c-video__title-wrapper" data-test-id="text-block-title">
+            <h2 class="c-title-underlined ">
+                <span class="c-title-underlined__title">{{ self.video_title }}</span>
+                <svg class="d-block" width="100%" height="20px">
+                    <use xlink:href="#sprite-underline" href="#sprite-underline"></use>
+                </svg>
+            </h2>
+        </div>
+    {% endif %}
+    <div class="container u-block-margin c-video-wrapper" data-component="video">
+        <div class="c-video-wrapper__overlay u-mask u-mask--video" data-overlay>
+
+            <svg class="c-icon c-video-wrapper__button-icon">
+                <use xlink:href="#sprite-play" href="#sprite-play" />
+            </svg>
+            {% if self.video_placeholder %}{% image self.video_placeholder fill-1920x1080 class="c-figure__image" %}{% endif %}
+        </div>
+
+        <div class="c-video u-mask u-mask--video embed-responsive-16by9" data-video-player data-video-url="{{ self.video_url }}"></div>
+    </div>
+{% endif %}
+
+{% if self.related_products.count >= 1 %}
+<div class="c-related-products container u-block-margin{% if self.did_you_know_title %} minus-padding{% endif %}">
+    <div class="col-12 col-lg-10 offset-lg-1 col-xl-6 offset-xl-0 mb-3 mb-xl-5">
+    {% if self.related_products.all %}
+        {% trans "Used products" as related_product_title %}
+        {% include 'gotan/cms/includes/title_with_underline.html' with title=related_product_title %}
+    {% endif %}
+    </div>
+    <div class="c-related-products__list row">
+        {% for recipe in self.related_products.all %}
+            {% if self.related_products.count == 1 %}
+                <div class="col-12 col-lg-10 offset-lg-1 col-xl-10 offset-xl-0 c-related-products__item c-related-products__item--1 u-mask">
+                    {% if recipe.product.url %}<a href="{{ recipe.product.url }}" class="row">{% else %}<div class="row">{% endif %}
+                        <div class="col-12 col-xl-4 d-flex">
+                            {% image recipe.product.last_image width-500 class="c-figure__image c-related-products__image my-auto" %}
+                        </div>
+                        <div class="col-12 col-xl-8 d-flex">
+                            <div class="mx-auto mx-xl-0 my-xl-auto">
+                                <span class="d-none d-xl-block">{% trans 'New' %}</span>
+                                <div class="col-12 col-xl-10 offset-xl-1">
+                                    <h5 class="c-related-products__title">{{ recipe.product.name }}</h5>
+                                    <svg class="d-none d-xl-block" width="100%" height="20px">
+                                        <use xlink:href="#sprite-underline" href="#sprite-underline" />
+                                    </svg>
+                                </div>
+                                <div class="col-12 col-xl-8 offset-xl-2 d-none d-xl-block ">
+                                    <p>{{ recipe.product.description|safe }}</p>
+                                    {% if recipe.product.url %}<button type="submit" class="c-button u-image-border c-button--secondary-purple">
+                                        {% trans 'View product' %}
+                                        <svg class="c-icon c-randomize-block__icon">
+                                            <use xlink:href="#sprite-arrow-right" href="#sprite-arrow-right" />
+                                        </svg>
+                                    </button>{% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    {% if recipe.product.url %}</a>{% else %}</div>{% endif %}
+                </div>
+            {% else %}
+                <div class="{% if self.related_products.count == 2 %}col-6{% else %}col-6 col-lg-4{% endif %} c-related-products__item c-related-products__item--{{ self.related_products.count }} u-mask">
+                    {% if recipe.product.url %}<a href="{{ recipe.product.url }}" title="{{ recipe.product.name }}">{% else %}{% endif %}
+                        {% image recipe.product.last_image width-500 class="c-figure__image c-related-products__image" %}
+                        <h5 class="c-related-products__title">{{ recipe.product.name }}</h5>
+                    {% if recipe.product.url %}</a>{% else %}{% endif %}
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% if related_recipes %}
+    <div class="container u-block-margin c-related-items" data-component="slider">
+        <div class="row">
+            <div class="col-12 u-text-align--center mb-3 mb-xl-5">
+                {% trans "Related recipes" as recipe_title %}
+                {% include 'gotan/cms/includes/title_with_underline.html' with title=recipe_title %}
+            </div>
+        </div>
+        <div class="row" data-slider-cards="{{ block_id }}">
+            {% for recipe in related_recipes %}
+                <div class="col-12{% if related_recipes|length == 2 %} col-lg-6 c-related-items--2{% else %} col-lg-4 c-related-items--3{% endif %}{% if related_recipes|length == 3 %} c-recipe-card--move-down{% endif %}">
+                    {% include 'gotan/cms/includes/related_item_card.html' with url=recipe.url image=recipe.image title=recipe.title label=recipe.label duration=recipe.duration persons=recipe.persons %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endif %}
+
+{% endblock content %}

@@ -1,0 +1,12 @@
+{% load i18n %}
+
+<button
+    type="button"
+    class="l-navigation-dropdown__list-item"
+    data-menu-item{% if back %}-back{% endif %}-button
+    data-target="mobile-{{ pk }}">
+    {{ title }}
+    <svg class="right l-navigation-dropdown__list-item-icon" width="14" height="15">
+        <use xlink:href="#sprite-ellipsis" href="#sprite-ellipsis" />
+    </svg>
+</button>

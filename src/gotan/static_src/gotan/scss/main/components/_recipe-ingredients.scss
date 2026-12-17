@@ -1,0 +1,100 @@
+.c-recipe {
+    
+    &-preparation {
+        margin: 50px 0 0;
+    }
+}
+.c-recipe-ingredients {
+    background-color: $color-ingredients-list;
+    padding: 1rem 2rem;
+
+    &__title {
+        margin: 70px 0 5px;
+    }
+
+    &__list {
+        height: 150px;
+        overflow: hidden;
+        position: relative;
+
+        &::before {
+            background: linear-gradient(transparent, $color-ingredients-list);
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+
+            @include media-breakpoint-up(lg) {
+                display: none;
+            }
+        }
+
+        &--open {
+            height: auto;
+
+            &::before {
+                display: none;
+            }
+        }
+
+        @include media-breakpoint-up(lg) {
+            height: auto;
+        }
+    }
+
+    &__icon {
+        width: 14px;
+        height: 14px;
+        color: rgba($color-purple-dark, 40%);
+        margin-left: 1rem;
+
+        &--up {
+            transform: rotate(-90deg);
+        }
+
+        &--down {
+            transform: rotate(90deg);
+        }
+    }
+
+    &__button {
+        background-color: transparent;
+        border: none;
+        width: 100%;
+        border-top: 1px solid rgba($color-gray-light, 25%);
+        display: inline-flex;
+        justify-content: center;
+        padding: 1rem;
+        font-size: 14px;
+        line-height: 28px;
+        font-family: $font-stack-default;
+        color: $color-purple-dark;
+        align-items: center;
+        cursor: pointer;
+        transition: color $default-transition;
+
+        &:hover {
+            color: rgba($color-purple-dark, 40%);
+        }
+
+        &:active {
+            outline: none;
+        }
+
+        @include media-breakpoint-up(lg) {
+            display: none;
+        }
+    }
+
+    @include media-breakpoint-up(lg) {
+        background-color: $color-clear;
+        height: auto;
+        margin-top: -100px;
+    }
+
+    @include media-breakpoint-up(xl) {
+        margin-top: -200px;
+    }
+}

@@ -1,0 +1,24 @@
+{% load wagtailimages_tags %}
+
+<div class="container u-block-margin" data-test-id="quote-component">
+    <div class="row">
+        <div class="col-12 col-lg-10 offset-lg-1">
+            <div class="c-quote u-text-align--center">
+                <div class="c-quote__author" data-test-id="quote-author">
+                    {% image self.profile_image fill-250x250-c100 class="c-quote__author-image" %}
+                </div>
+                <div class="c-quote__content u-mask">
+                    <svg class="c-icon c-quote__icon">
+                        <use xlink:href="#sprite-quotation-marks" href="#sprite-quotation-marks" />
+                    </svg>
+                    <div class="c-quote__text" data-test-id="quote-text">
+                        {{ self.quote|linebreaks }}
+                    </div>
+                    <div class="c-quote__signature" data-test-id="quote-signature">
+                        {% image self.signature_image max-200x100 class="c-quote__signature-image" %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

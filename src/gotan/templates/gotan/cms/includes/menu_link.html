@@ -1,0 +1,9 @@
+<a class="l-navigation-dropdown__list-item{% if current %} l-navigation-dropdown__list-item--current{% endif%}" href="{{ url }}">
+    {% if page_pk == pk %}
+        <span class="l-navigation-dropdown__list-item--active">
+    {% endif %}
+        {{ title }}
+    {% if page_pk == pk %}
+        </span>
+    {% endif %}
+</a>

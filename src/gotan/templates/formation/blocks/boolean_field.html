@@ -1,0 +1,11 @@
+{% extends "formation/blocks/base_field.html" %}
+{% load wagtailcore_tags %}
+
+{% block label_tag %}{% endblock label_tag %}
+
+{% block input_tag %}
+<div class="c-checkbox">
+    <input name="{{ self.name }}" id="{{ field_id }}" type="checkbox"{% if field_value == 'on' %} checked{% endif %} />
+    <label for="{{ field_id }}">{% if self.text %}<span class="rich-text">{{ self.text|richtext }}</span>{% else %}{{ self.label }}{% endif %}{% if self.is_required %} <sup class="c-form__required">*</sup>{% endif %}</label>
+</div>
+{% endblock input_tag %}

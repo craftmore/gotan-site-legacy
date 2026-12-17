@@ -1,0 +1,18 @@
+{% if page.theme == 'professional' %}
+    {% if is_primary %}
+        <a href="{{ link }}" class="c-button c-button--primary-purple-dark u-image-border u-image-border--dark {{ extraClass }}" title="{{ text }}"{% if is_external %} target="_blank"{% endif %}>
+    {% else %}
+        <a href="{{ link }}" class="c-button c-button--secondary-purple-dark u-image-border u-image-border--light {{ extraClass }}" title="{{ text }}"{% if is_external %} target="_blank"{% endif %}>
+    {% endif %}
+{% elif is_primary %}
+    <a href="{{ link }}" class="c-button{% if is_alt %} c-button--primary-yellow{% else %} c-button--primary-purple{% endif %} u-mask u-mask--button {{ extraClass }}" title="{{ text }}"{% if is_external %} target="_blank"{% endif %}>
+{% else %}
+    <a href="{{ link }}" class="c-button{% if is_alt %} c-button--secondary-clear u-image-border u-image-border--light{% else %} c-button--secondary-purple u-image-border{% endif %} {{ extraClass }}" title="{{ text }}"{% if is_external %} target="_blank"{% endif %}>
+{% endif %}
+    {{ text }}
+{% if has_icon %}
+    <svg class="c-icon c-button__icon">
+        <use xlink:href="#sprite-arrow-right" href="#sprite-arrow-right" />
+    </svg>
+{% endif %}
+</a>

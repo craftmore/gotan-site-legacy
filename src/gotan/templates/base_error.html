@@ -1,0 +1,28 @@
+{% load pages_tags navigation_tags static pages_tags wagtailcore_tags %}
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Gotan | Error page</title>
+    <link rel="stylesheet" href="{% static 'gotan/css/main.css' %}">
+</head>
+
+<body class="preload sn-outer-wrapper sn-movedown">
+    {% block spritemap %}
+        <div class="c-spritemap">
+            {% include "gotan/_generated/spritemap.html" %}
+        </div>
+    {% endblock %}
+
+    <div class="sn-content-wrapper">
+        <div class="l-page l-page d-flex c-error">
+            <div class="container">
+                <!-- <img src="{% static 'gotan/assets/images/error-overlay.png' %}" alt="Ingredients overlay" class="c-error__image--error" /> -->
+                {% block error_context %}
+                {% endblock %}
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'gotan/js/main.js' %}"></script>
+</body>

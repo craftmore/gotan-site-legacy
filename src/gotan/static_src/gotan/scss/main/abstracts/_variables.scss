@@ -1,0 +1,106 @@
+// -----------------------------------------------------------------------------
+// This file contains all application-wide Sass variables.
+// -----------------------------------------------------------------------------
+
+// Bootstrap variables
+$enable-rounded: false;
+
+$grid-breakpoints: (
+    xs: 0,
+    sm: 576px,
+    md: 768px,
+    lg: 992px,
+    xl: 1200px,
+    xxl: 1550px
+);
+
+$container-max-widths: (
+    sm: 540px,
+    md: 720px,
+    lg: 960px,
+    xl: 1140px,
+    xxl: 1470px
+);
+
+// Typography
+$font-stack-heading: 'go-tanbold', 'Open Sans', sans-serif;
+$font-stack-default: 'fira_sans_condensedregular', 'Lato', sans-serif;
+
+// Color palette
+$color-clear: #fff !default;
+$color-clear-alt: #f2f2f2;
+$color-clear-darker: #d8d8d8;
+$color-ingredients-list: #f6f3f9;
+$color-success: #72c040;
+$color-dark: #000;
+$color-blue: #93c8d4 !default;
+$color-gray: #212529;
+$color-gray-light: #979797;
+$color-green: #a8b556 !default;
+$color-purple: #722182;
+$color-red: #c4183c;
+$color-yellow: #ffa400 !default;
+$color-orange: #f17a56 !default;
+$color-purple-dark: #38133f !default;
+$color-purple-light: #dbc4df !default;
+$color-purple-grey: #3c383d;
+$color-search-text: #bca3be;
+$color-purple-error: #5c2e7b;
+$color-red-error: #ec5b56;
+
+$color-primary: $color-purple;
+$color-body: #e8e3ed !default;
+$color-component-bg: #dfd4e4;
+$color-input: #c395cc;
+$color-menu-item: #5a2364;
+$color-fade-timeline-indicator: $color-body !default;
+$container-bg: $color-purple url('../assets/images/menu-bg.png') no-repeat center;
+$container-mobile-bg: $color-purple url('../assets/images/search-random-bg.png') no-repeat center;
+
+$form-checkbox-indicator-color: #fff;
+$form-checkbox-indicator: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 33'><path fill='#fff' d='M6.1582 25.5698L0.568177 19.7615C-1.30194 14.6594 1.88946 15.0542 3.71892 15.8893L9.41058 19.5337L14.4924 22.9503L20.5906 13.0421L28.4167 1.6534C29.9751 0.438593 32.8277 -0.647137 31.7707 4.72837C30.7137 10.1039 25.5031 19.5717 23.0299 23.6337L17.6431 30.1253C17.135 30.9984 14.6144 33.2459 13.4761 32.517C12.3377 31.7881 10.969 30.5429 10.4269 30.0114L6.1582 25.5698Z'/></svg>");
+
+
+// Centralize z-index
+$z-index: (
+    zero: 0,
+    default: 1,
+    reset: auto,
+    video: 9,
+    ingredient: 9,
+    stack: 10,
+    mobile-menu: 11,
+    hamburger: 500,
+);
+
+// Transitions
+$default-transition-time: 380ms;
+$default-transition-easing: cubic-bezier(.25, .75, .4, .9);
+$default-transition: $default-transition-time $default-transition-easing;
+
+// Shadows
+$default-text-shadow: 0 1px 2px rgba($color-dark, .3);
+$default-box-shadow: 0 20px 30px 0 rgba($color-gray, .1);
+$box-shadow-hover: 0 10px 20px 0 rgba($color-gray, .1);
+$box-shadow-active: 0 5px 10px 0 rgba($color-gray, .1);
+
+// Headings
+$color-heading: $color-clear;
+
+// Border radius
+$odd-border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+$odd-border-radius-alt: 255px 20px 225px 20px/20px 225px 20px 255px;
+
+// Footer
+$color-footer: #dfd4e4;
+
+// Backgrounds
+$default-bg: url('../assets/images/recipe_hero.png') no-repeat !default;
+
+// Components
+$component-side-offset-xs: 15px;
+$component-side-offset: 40px;
+
+
+// Slick
+$slick-loader-path: url('../assets/images/');

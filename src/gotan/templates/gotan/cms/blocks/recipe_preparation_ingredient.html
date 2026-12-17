@@ -1,0 +1,101 @@
+{% load i18n pages_tags wagtailembeds_tags wagtailimages_tags %}
+
+<div class="container u-block-margin">
+    <div class="{{ self.layout }} c-recipe" data-test-id="text-block">
+        <div class="row">
+            <div class="col-12 col-lg-6 order-lg-12 order-1 mb-5" data-component="collapse">
+                <div class="c-recipe-ingredients col-12 offset-xl-2 u-mask collapse">
+                    <div class="col-12 col-xl-11 offset-xl-1" >
+                        <h3 class="c-recipe-ingredients__title">{{ self.ingredients_title }}</h3>
+                        <svg class="d-block" width="100%" height="20px">
+                                <use xlink:href="#sprite-underline" href="#sprite-underline" />
+                            </svg>
+                        <div class="c-text-block__content c-recipe-ingredients__list" id="collapseIngredients">{{ self.ingredients|safe }}</div>
+                    </div>
+                    <button class="c-recipe-ingredients__button" type="button" data-target-height="#collapseIngredients" aria-expanded="false" aria-controls="collapseIngredients">
+                        <span class="js-toggle-show-more u-pointer-events-none">
+                            {% trans 'Show more ingredients' %}
+                            <svg class="c-icon u-pointer-events-none c-recipe-ingredients__icon c-recipe-ingredients__icon--down">
+                                <use class="u-pointer-events-none" xlink:href="#sprite-arrow-right" href="#sprite-arrow-right" />
+                            </svg>
+                        </span>
+                        <span class="js-toggle-show-more u-pointer-events-none d-none">
+                            {% trans 'Show less ingredients' %}
+                            <svg class="c-icon u-pointer-events-none c-recipe-ingredients__icon c-recipe-ingredients__icon--up">
+                                <use class="u-pointer-events-none" xlink:href="#sprite-arrow-right" href="#sprite-arrow-right" />
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="col-12 col-xl-11 offset-xl-1 mb-4">
+                        <h4 class="mt-0 mb-4">{% trans 'Share recipe' %}</h4>
+                        <div class="c-share" data-component="copy">
+                            <a class="c-share__item" href="https://www.facebook.com/sharer/sharer.php?u={{ request.site.root_url }}{{ page.url }}"
+                                target="_blank" rel="noopener">
+                                <svg class="icon"><use xlink:href="#sprite-facebook-share" href="#sprite-facebook-share" /></svg>
+                            </a>
+                            <a class="c-share__item" href="https://twitter.com/intent/tweet?url={{ request.site.root_url }}{{ page.url }}"
+                                target="_blank" rel="noopener">
+                                <svg class="icon"><use xlink:href="#sprite-twitter-share" href="#sprite-twitter-share" /></svg>
+                            </a>
+                            <a class="c-share__item" href="https://wa.me/?text={{ request.site.root_url }}{{ page.url }}"
+                                target="_blank" rel="noopener">
+                                <svg class="icon"><use xlink:href="#sprite-whatsapp-share" href="#sprite-whatsapp-share" /></svg>
+                            </a>
+                            <a class="c-share__item" href="mailto:?subject={% trans 'Share recipe' %}&body={% trans 'Share recipe' %}%0A{{ request.site.root_url }}{{ page.url }}"
+                                target="_blank" rel="noopener">
+                                <svg class="icon"><use xlink:href="#sprite-mail-share" href="#sprite-mail-share" /></svg>
+                            </a>
+                            <button type="button" data-copy-btn class="c-share__item">
+                                <svg class="icon"><use xlink:href="#sprite-link-share" href="#sprite-link-share" /></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% if self.did_you_know_title %}
+                <div class="c-did-you-know order-12 d-block d-lg-none">
+                    {% include 'gotan/cms/includes/did_you_know.html' %}
+                </div>
+            {% endif %}
+
+            <div class="c-recipe-preparation col-12 col-lg-6 col-xl-6 order-lg-1 order-11 mt-5" data-test-id="text-block-title">
+                {% include 'gotan/cms/includes/title_with_underline.html' with title=self.preparation_title extraClass='col-12 col-lg-10' %}
+                <div class="col-12 lead" data-test-id="text-block-text">
+                    <div class="c-text-block__content">{{ self.preparation|safe }}</div>
+                </div>
+            </div>
+
+            {% if self.did_you_know_title %}
+                <div class="c-did-you-know order-12 d-none d-lg-block">
+                    {% include 'gotan/cms/includes/did_you_know.html' %}
+                </div>
+            {% endif %}
+        </div>
+        {% if embed_video %}
+            <div class="container u-block-margin my-5">
+                {% if self.video_title %}
+                    <div class="col-12 mb-5 c-video__title-wrapper" data-test-id="text-block-title">
+                        <h2 class="c-title-underlined ">
+                            <span class="c-title-underlined__title">{{ self.video_title }}</span>
+                            <svg class="d-block" width="100%" height="20px">
+                                <use xlink:href="#sprite-underline" href="#sprite-underline"></use>
+                            </svg>
+                        </h2>
+                    </div>
+                {% endif %}
+                <div class="c-video-wrapper" data-component="video">
+                    <div class="c-video-wrapper__overlay u-mask u-mask--video" data-overlay>
+
+                        <svg class="c-icon c-video-wrapper__button-icon">
+                            <use xlink:href="#sprite-play" href="#sprite-play" />
+                        </svg>
+                        {% image self.video_placeholder fill-1920x1080 class="c-figure__image" %}
+                    </div>
+
+                    <div class="c-video u-mask u-mask--video embed-responsive-16by9" data-video-player data-video-url="{{embed_video.url}}"></div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>

@@ -1,0 +1,48 @@
+[
+  {
+    "name": "${PROJECT}-${SERVICE}",
+    "image": "${IMAGE_URL}:0.1.4",
+    "essential": true,
+    "memory": ${MEMORY},
+    "cpu": ${CPU_UNITS},
+    "logConfiguration": {
+    "logDriver": "awslogs",
+    "options": {
+        "awslogs-create-group": "true",
+        "awslogs-region": "eu-west-1",
+        "awslogs-stream-prefix": "${CUSTOMER}-${PROJECT}-${ENVIRONMENT}-",
+        "awslogs-group": "${CUSTOMER}-${PROJECT}-${ENVIRONMENT}"
+    }
+},
+    "portMappings": [
+      {
+        "containerPort": 80,
+        "hostPort": ${HOST_PORT}
+      }
+    ],
+    "environment": [
+      {
+        "name": "DJANGO_CONFIGURATION",
+        "value": "${APPLICATION_CONFIGURATION}"
+      },
+      {
+        "name": "DJANGO_SECRET_KEY",
+        "value": "${APPLICATION_SECRET_KEY}"
+      },
+      {
+        "name": "DATABASE_URL",
+        "value": "${DATABASE_URL}"
+      },
+      {
+        "name": "WSGI_AUTH_CREDENTIALS",
+        "value": "${WSGI_AUTH_CREDENTIALS}"
+      }
+    ],
+    "secrets": [
+        {
+            "name": "ENVIRONMENT_SETTINGS",
+            "valueFrom": "${ENVIRONMENT_SETTINGS_VALUE}"
+        }
+    ]
+  }
+]

@@ -1,0 +1,46 @@
+{% extends 'gotan/base.html' %}
+{% load static i18n wagtailcore_tags %}
+
+{% block layout %}
+    <div class="l-page-header">
+        <div class="l-page-header__side">
+            {% for page in header_pages %}
+                {% if forloop.counter < 3 %}
+                <a href="{{ page.url }}" class="l-page-header__link">
+                    {{ page }}
+                    <svg class="d-block l-page-header__link-underline" width="100%" height="12px">
+                        <use xlink:href="#sprite-underline" href="#sprite-underline" />
+                    </svg>
+                </a>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <a href="{% pageurl page.get_site.root_page.localized %}" title="Go-Tan Home" class="l-header__logo"><img src="{% static 'gotan/assets/images/logo.png' %}" alt="Go-Tan Logo" class="u-image-fluid" /></a>
+
+        <div class="l-page-header__side">
+            {% for page in header_pages %}
+                {% if forloop.counter == 3 %}
+                <a href="{{ page.url }}" class="l-page-header__link">
+                    {{ page }}
+                    <svg class="d-block l-page-header__link-underline" width="100%" height="12px">
+                        <use xlink:href="#sprite-underline" href="#sprite-underline" />
+                    </svg>
+                </a>
+                {% endif %}
+            {% endfor %}
+
+            <button type="button" class="l-header__menu-btn d-none d-lg-block" aria-label="Menu" data-toggle-menu>
+                <svg class="c-icon l-header__menu-btn-icon">
+                    <use xlink:href="#sprite-hamburger" href="#sprite-hamburger" />
+                </svg>
+            </button>
+            <button type="button" class="l-header__menu-btn d-lg-none" aria-label="Menu" data-open-menu>
+                <svg class="c-icon l-header__menu-btn-icon">
+                    <use xlink:href="#sprite-hamburger" href="#sprite-hamburger" />
+                </svg>
+            </button>
+        </div>
+    </div>
+    {% block content %}{% endblock %}
+{% endblock layout %}

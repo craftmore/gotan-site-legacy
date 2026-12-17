@@ -1,0 +1,34 @@
+{% load wagtailcore_tags wagtailimages_tags %}
+
+<div class="container u-block-margin c-image-text" data-test-id="img-text-component">
+    <div class="row">
+        <div class="col-12 col-lg-6 col-xl-5{% if self.layout == 'left' %} offset-xl-1 order-lg-last{% endif %}">
+            <figure class="c-figure c-storytelling-image__figure">
+                {% image self.image fill-636x740-c100 class="c-figure__image" %}
+            </figure>
+        </div>
+        <div class="col-12 col-lg-6 col-xl-5 offset-xl-1 d-flex flex-column justify-content-center">
+            {% if self.subtitle %}
+                <h5 class="mt-lg-0 c-image-text__subtitle">{{ self.subtitle }}</h5>
+            {% endif %}
+        
+            {% include 'gotan/cms/includes/title_with_underline.html' with title=self.title %}
+
+            <div class="mb-3 c-image-text__text">
+                {{ self.text|richtext }}
+            </div>
+        
+            {% if self.cta %}
+                <div class="d-flex">
+                    <a href="{{ self.cta.url }}" class="c-button u-image-border{% if page.theme == 'professional' %} c-button--primary-purple-dark u-image-border--dark{% else %} c-button--secondary-purple{% endif %}">
+                        {{ self.cta_text_value }}
+                        <svg class="ml-3" width="15" height="15">
+                            <use xlink:href="#sprite-arrow-right" href="#sprite-arrow-right" />
+                        </svg>
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+        
+    </div>
+</div>

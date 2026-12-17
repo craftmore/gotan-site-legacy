@@ -1,0 +1,28 @@
+{% extends 'gotan/layout.html' %}
+{% load i18n pages_tags wagtailcore_tags wagtailimages_tags static %}
+
+{% block content %}
+
+<div class="l-page l-page--offset">
+
+    {# Hero #}
+    {% include 'gotan/recipes/includes/text-hero.html' with title=self.title %}
+
+    <div class="container" data-component="filter">
+        {% render_ingredient with is_small=True %}
+        {# Randomize block #}
+        <div class="row">
+            <div class="col-12 col-xl-10 offset-xl-1 col-xxl-8 offset-xxl-2">
+                {% include 'gotan/cms/includes/randomize-block.html' %}
+            </div>
+        </div>
+
+        <div data-js-recipe-list>
+            {% include 'gotan/recipes/recipe_list.html' %}
+        </div>
+
+        {% render_ingredient with is_small=True %}
+    </div>
+</div>
+
+{% endblock content %}

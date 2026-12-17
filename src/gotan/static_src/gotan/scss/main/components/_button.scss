@@ -1,0 +1,76 @@
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the button component.
+// -----------------------------------------------------------------------------
+
+.c-button {
+    @include button();
+
+    &--primary-purple {
+        @include button-primary('purple');
+    }
+
+    &--primary-purple-dark {
+        @include button-primary('dark');
+    }
+
+    &--primary-yellow {
+        @include button-primary('yellow');
+    }
+
+    &--secondary-purple {
+        @include button-secondary();
+    }
+
+    &--secondary-purple-dark {
+        @include button-secondary('dark');
+    }
+
+    &--secondary-clear {
+        @include button-secondary('clear');
+    }
+
+    &--secondary-yellow {
+        @include button-secondary('yellow');
+    }
+
+    &--back {
+        background-color: $color-clear;
+        border-radius: 100%;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        position: absolute;
+        top: 50px;
+        left: 30px;
+        z-index: map-get($z-index, default);
+
+        @include media-breakpoint-up(lg) {
+            position: relative;
+            top: auto;
+            left: auto;
+            background-color: transparent;
+            width: auto;
+            height: auto;
+            display: inline-flex;
+            align-items: center;
+        }
+    }
+
+    &--back-icon {
+        fill: $color-purple;
+        width: 20px;
+        height: 20px;
+    }
+
+    &__icon {
+        width: 18px;
+        height: 18px;
+        margin-left: 10px;
+    }
+
+    &__icon-r {
+        width: 18px;
+        height: 18px;
+        margin-right: 10px;
+    }
+}

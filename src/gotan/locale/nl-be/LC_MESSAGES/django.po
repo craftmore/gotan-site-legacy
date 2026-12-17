@@ -1,0 +1,622 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2021-09-13 15:24+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/cms/blocks.py:21
+msgid "Video Hero"
+msgstr ""
+
+#: apps/cms/blocks.py:32
+msgid "Image Hero"
+msgstr ""
+
+#: apps/cms/blocks.py:41
+msgid "Text Hero"
+msgstr ""
+
+#: apps/cms/blocks.py:46
+msgid "if left empty, it will show the title of the linked page"
+msgstr ""
+
+#: apps/cms/blocks.py:77
+msgid "How the text block will be displayed."
+msgstr ""
+
+#: apps/cms/blocks.py:82 apps/cms/blocks.py:288
+msgid "If there is no page chosen then the button wil not be shown."
+msgstr ""
+
+#: apps/cms/blocks.py:87 apps/cms/blocks.py:293
+msgid ""
+"If you choose a page, and no CTA text is filled in it will fall back on the "
+"page title."
+msgstr ""
+
+#: apps/cms/blocks.py:94
+msgid "Text"
+msgstr ""
+
+#: apps/cms/blocks.py:102
+msgid "If purple is chosen the text block will be purple"
+msgstr ""
+
+#: apps/cms/blocks.py:108
+msgid "If right orientated is chosen the text block will be on the right"
+msgstr ""
+
+#: apps/cms/blocks.py:131 apps/recipes/models.py:164
+msgid "Video"
+msgstr ""
+
+#: apps/cms/blocks.py:138
+msgid "This title will be shown above the Socialmediastream block."
+msgstr ""
+
+#: apps/cms/blocks.py:144
+msgid "Socialmediastream"
+msgstr ""
+
+#: apps/cms/blocks.py:153
+msgid "Q&A Item"
+msgstr ""
+
+#: apps/cms/blocks.py:161
+msgid ""
+"If right orientated is chosen the image will be on the left and the Q&A on "
+"the right"
+msgstr ""
+
+#: apps/cms/blocks.py:170
+msgid "Q&A"
+msgstr ""
+
+#: apps/cms/blocks.py:182
+msgid "Quote"
+msgstr ""
+
+#: apps/cms/blocks.py:188
+msgid "PDF Document to be downloaded"
+msgstr ""
+
+#: apps/cms/blocks.py:195
+msgid "Download PDF"
+msgstr ""
+
+#: apps/cms/blocks.py:213
+msgid "If there is no text filled in, the title of the page will be used."
+msgstr ""
+
+#: apps/cms/blocks.py:217
+msgid "Link"
+msgstr ""
+
+#: apps/cms/blocks.py:230
+msgid "Contact"
+msgstr ""
+
+#: apps/cms/blocks.py:244
+msgid "Social"
+msgstr ""
+
+#: apps/cms/blocks.py:256
+msgid "Footer column"
+msgstr ""
+
+#: apps/cms/blocks.py:264
+msgid "Example: Age, Favorite food"
+msgstr ""
+
+#: apps/cms/blocks.py:265
+msgid "Example: 44, Rendang"
+msgstr ""
+
+#: apps/cms/blocks.py:273
+msgid "Profile"
+msgstr ""
+
+#: apps/cms/blocks.py:281
+msgid ""
+"If right orientated is chosen the image will be on the left and the text on "
+"the right"
+msgstr ""
+
+#: apps/cms/blocks.py:302
+msgid "Storytelling"
+msgstr ""
+
+#: apps/cms/blocks.py:310
+msgid "Image Text"
+msgstr ""
+
+#: apps/cms/blocks.py:314
+msgid "This is used on the timeline it self."
+msgstr ""
+
+#: apps/cms/blocks.py:318
+msgid "Text to explain the picture."
+msgstr ""
+
+#: apps/cms/blocks.py:323
+msgid "Timeline Item"
+msgstr ""
+
+#: apps/cms/blocks.py:346
+msgid "If nothing is filled in it will pick the image from the page"
+msgstr ""
+
+#: apps/cms/blocks.py:348
+msgid "If nothing is filled in, the title from the page will be shown"
+msgstr ""
+
+#: apps/cms/blocks.py:350
+msgid "If nothing is filled in, the label from the page will be shown"
+msgstr ""
+
+#: apps/cms/blocks.py:358
+msgid "Related Pages"
+msgstr ""
+
+#: apps/cms/blocks.py:370
+msgid "Related pages"
+msgstr ""
+
+#: apps/cms/blocks.py:378
+msgid "Related Recipe"
+msgstr ""
+
+#: apps/cms/blocks.py:390
+msgid "Related Recipes"
+msgstr ""
+
+#: apps/cms/choices.py:4
+msgid "One column"
+msgstr ""
+
+#: apps/cms/choices.py:5
+msgid "Two column"
+msgstr ""
+
+#: apps/cms/choices.py:10
+msgid "Left oriented"
+msgstr ""
+
+#: apps/cms/choices.py:11
+msgid "Right oriented"
+msgstr ""
+
+#: apps/cms/choices.py:17
+msgid "Purple"
+msgstr ""
+
+#: apps/cms/choices.py:18
+msgid "White"
+msgstr ""
+
+#: apps/cms/models.py:32
+msgid "main"
+msgstr ""
+
+#: apps/cms/models.py:33
+msgid "professional"
+msgstr ""
+
+#: apps/cms/models.py:81
+msgid "Article"
+msgstr ""
+
+#: apps/cms/models.py:87
+msgid "Article Page"
+msgstr ""
+
+#: apps/cms/models.py:128
+msgid "Story"
+msgstr ""
+
+#: apps/cms/models.py:132 apps/recipes/models.py:139
+msgid "Hero"
+msgstr ""
+
+#: apps/cms/models.py:167
+msgid "This image will be used in related blocks."
+msgstr ""
+
+#: apps/cms/models.py:173 apps/cms/models.py:177
+msgid "Timeline"
+msgstr ""
+
+#: apps/cms/models.py:188
+msgid "The name of the ingredient"
+msgstr ""
+
+#: apps/cms/models.py:198
+msgid "Ingredient"
+msgstr ""
+
+#: apps/cms/models.py:237 apps/cms/models.py:256 apps/cms/wagtail_hooks.py:20
+msgid "Footer"
+msgstr ""
+
+#: apps/cms/models.py:249
+msgid "Legal links"
+msgstr ""
+
+#: apps/cms/wagtail_hooks.py:11 apps/recipes/models.py:172
+msgid "Ingredients"
+msgstr ""
+
+#: apps/faq/blocks.py:20
+msgid "leave empty to use the category name instead"
+msgstr ""
+
+#: apps/faq/blocks.py:36 apps/faq/wagtail_hooks.py:43
+msgid "FAQ"
+msgstr ""
+
+#: apps/faq/models.py:24 apps/faq/wagtail_hooks.py:14
+msgid "Categories"
+msgstr ""
+
+#: apps/faq/models.py:29 apps/faq/wagtail_hooks.py:35
+msgid "Question"
+msgstr ""
+
+#: apps/faq/models.py:30 apps/faq/wagtail_hooks.py:29
+msgid "Answer"
+msgstr ""
+
+#: apps/faq/models.py:31
+msgid "Ordering"
+msgstr ""
+
+#: apps/faq/views.py:10 apps/faq/widgets.py:10
+msgid "Choose a category"
+msgstr ""
+
+#: apps/faq/wagtail_hooks.py:20
+msgid "Questions"
+msgstr ""
+
+#: apps/faq/widgets.py:11
+msgid "Choose another category"
+msgstr ""
+
+#: apps/products/models.py:19
+msgid "Perano (blue)"
+msgstr ""
+
+#: apps/products/models.py:20
+msgid "Wistful (purple)"
+msgstr ""
+
+#: apps/products/models.py:21
+msgid "Yellow Sea (orange)"
+msgstr ""
+
+#: apps/products/models.py:22
+msgid "Deep Blush (pink)"
+msgstr ""
+
+#: apps/products/models.py:23
+msgid "Regent St Blue (azure blue)"
+msgstr ""
+
+#: apps/products/models.py:24
+msgid "Olive Green (green)"
+msgstr ""
+
+#: apps/products/models.py:25
+msgid "Burnt Sienna (red)"
+msgstr ""
+
+#: apps/products/models.py:26
+msgid "Sinbad (mint green)"
+msgstr ""
+
+#: apps/products/models.py:62
+msgid "optional redirect url"
+msgstr ""
+
+#: apps/products/models.py:88
+msgid "categories"
+msgstr ""
+
+#: apps/recipes/forms.py:13
+msgid "Please select a placeholder image."
+msgstr ""
+
+#: apps/recipes/models.py:50
+msgid "Fish"
+msgstr "Vis"
+
+#: apps/recipes/models.py:51
+msgid "Meat"
+msgstr "Vlees"
+
+#: apps/recipes/models.py:52
+msgid "Vegetarian"
+msgstr "Vega"
+
+#: apps/recipes/models.py:72
+msgid ""
+"The category is used in the random recipes chooser. If 'Other' is chosen it "
+"will not be used in the random recipes chooser"
+msgstr ""
+
+#: apps/recipes/models.py:80
+msgid ""
+"A comma separated list of tags, Example: Healthy,Mild,Spicy. Related recipes "
+"will be based upon the tags."
+msgstr ""
+
+#: apps/recipes/models.py:83
+msgid "Fill in how many perons can eat from this recipe"
+msgstr ""
+
+#: apps/recipes/models.py:86
+msgid "Fill in how many minutes this recipe takes to make"
+msgstr ""
+
+#: apps/recipes/models.py:96
+msgid "Optional video title"
+msgstr ""
+
+#: apps/recipes/models.py:97
+msgid "Optional video embed url."
+msgstr ""
+
+#: apps/recipes/models.py:110
+msgid "Can be left empty if there doesn't needs to be a 'did you know'."
+msgstr ""
+
+#: apps/recipes/models.py:114 apps/search/forms.py:42
+msgid "Recipe"
+msgstr "Recept"
+
+#: apps/recipes/models.py:148
+msgid "Details"
+msgstr "Detail"
+
+#: apps/recipes/models.py:157
+msgid "Preparation"
+msgstr "Bereiding"
+
+#: apps/recipes/models.py:179
+msgid "Did you know?"
+msgstr "Wist je dat?"
+
+#: apps/recipes/models.py:185
+msgid "related products"
+msgstr "Gerelateerde producten"
+
+#: apps/search/forms.py:37
+msgid "Page"
+msgstr "Pagina"
+
+#: apps/search/forms.py:52
+msgid "Faq item"
+msgstr ""
+
+#: settings/defaults.py:119
+msgid "English"
+msgstr "Engels"
+
+#: settings/defaults.py:120
+msgid "Dutch"
+msgstr "Nederlands"
+
+#: settings/defaults.py:121
+msgid "French"
+msgstr "Frans"
+
+#: settings/defaults.py:122
+msgid "Norwegian"
+msgstr ""
+
+#: settings/defaults.py:123
+msgid "Finnish"
+msgstr ""
+
+#: settings/defaults.py:124
+msgid "Danish"
+msgstr ""
+
+#: settings/defaults.py:125
+msgid "Spanish"
+msgstr ""
+
+#: settings/defaults.py:126
+msgid "Dutch (BE)"
+msgstr "Nederlands"
+
+#: settings/defaults.py:127
+msgid "French (BE)"
+msgstr "Frans"
+
+#: settings/defaults.py:128
+msgid "Swedish"
+msgstr ""
+
+#: templates/gotan/cms/blocks/footer_contact_column.html:10
+msgid "Telephone"
+msgstr ""
+
+#: templates/gotan/cms/blocks/image_hero.html:18
+#: templates/gotan/cms/includes/related_item_card.html:27
+#: templates/gotan/recipes/includes/recipe_card.html:24
+msgid "Persons"
+msgstr "Personen"
+
+#: templates/gotan/cms/blocks/image_hero.html:19
+msgid "Minutes"
+msgstr "Minuten"
+
+#: templates/gotan/cms/blocks/newsletter.html:8
+msgid "Sign up for our newsletter and stay up-to-date!"
+msgstr "Meld je aan voor onze leuke nieuwsbrief en blijf up-to-date!"
+
+#: templates/gotan/cms/blocks/recipe_preparation_ingredient.html:18
+msgid "Show more ingredients"
+msgstr "Toon meer ingrediënten"
+
+#: templates/gotan/cms/blocks/recipe_preparation_ingredient.html:24
+msgid "Show less ingredients"
+msgstr "Toon minder ingrediënten"
+
+#: templates/gotan/cms/includes/menu_header.html:16
+msgid "Search"
+msgstr "Zoeken"
+
+#: templates/gotan/cms/includes/menu_header.html:22
+msgid "Close menu"
+msgstr "Sluit menu"
+
+#: templates/gotan/cms/includes/mobile_section_header.html:12
+msgid "Main"
+msgstr "Overzicht"
+
+#: templates/gotan/cms/includes/product_side_hero.html:13
+#: templates/gotan/products/product_detail.html:24
+#: templates/gotan/recipes/recipe_detail_page.html:51
+msgid "New"
+msgstr "Nieuw"
+
+#: templates/gotan/cms/includes/randomize-block.html:10
+#: templates/gotan/cms/includes/randomize-overlay.html:16
+msgid "Randomize meal"
+msgstr "Randomize maaltijd"
+
+#: templates/gotan/cms/includes/randomize-overlay.html:8
+msgid "We are searching for a nice meal for you..."
+msgstr "We zijn een lekkere maaltijd aan het zoeken voor jou..."
+
+#: templates/gotan/cms/includes/randomize-overlay.html:25
+msgid "Close"
+msgstr "Sluit"
+
+#: templates/gotan/cms/templatetags/cookie.html:6
+msgid ""
+"To make your visit to our website even more user-friendly and personal, we "
+"use cookies. With these cookies, we and third parties can provide you with "
+"relevant content or advertisements inside and outside our website. By "
+"clicking on \"Accept\" or by closing the message, you agree to the use of "
+"all cookies as described in our Privacy Statement."
+msgstr ""
+"Om jouw bezoek aan onze website nog gebruiksvriendelijker en persoonlijker "
+"te maken, zetten wij cookies in. Met deze cookies kunnen wij en derde "
+"partijen je voorzien van relevante content of advertenties binnen en buiten "
+"onze website. Door op ‘Accepteren’ te klikken of door de melding te sluiten, "
+"ga je akkoord met het gebruik van alle cookies zoals omschreven in onze "
+"Privacyverklaring."
+
+#: templates/gotan/cms/templatetags/cookie.html:14
+msgid "Accept"
+msgstr "Accepteer"
+
+#: templates/gotan/cms/templatetags/language_selector.html:14
+msgid "Language"
+msgstr "Taal"
+
+#: templates/gotan/forms/newsletter.html:19
+msgid "Your email address"
+msgstr "Jouw email"
+
+#: templates/gotan/forms/newsletter.html:26
+msgid "Sign up"
+msgstr "Aanmelden"
+
+#: templates/gotan/partials/pagination.html:6
+msgid "Previous page"
+msgstr "Vorige pagina"
+
+#: templates/gotan/partials/pagination.html:32
+msgid "Next page"
+msgstr "Volgende pagina"
+
+#: templates/gotan/products/pdp_information.html:53
+msgid "Organically produced"
+msgstr "van biologische oorsprong"
+
+#: templates/gotan/products/pdp_information.html:54
+msgid "Bold"
+msgstr "Dikgedrukt"
+
+#: templates/gotan/products/pdp_information.html:54
+#: templates/gotan/products/pdp_information.html:63
+msgid "Allergens"
+msgstr "Allergenen"
+
+#: templates/gotan/products/pdp_information.html:69
+msgid "Nutritional facts"
+msgstr "Voedingswaarden"
+
+#: templates/gotan/products/pdp_information.html:79
+msgid "contains"
+msgstr "Bevat"
+
+#: templates/gotan/products/pdp_information.html:86
+msgid "contains no allergens"
+msgstr "Bevat geen allergenen"
+
+#: templates/gotan/products/pdp_information.html:90
+msgid "might contain"
+msgstr "Kan sporen bevatten van"
+
+#: templates/gotan/products/product_detail.html:11
+#: templates/gotan/products/product_list.html:13
+msgid "Back to overview"
+msgstr "Terug naar overzicht"
+
+#: templates/gotan/products/product_list.html:16
+msgid "Products"
+msgstr "Producten"
+
+#: templates/gotan/recipes/random_recipes.html:5
+msgid "What do you think about:"
+msgstr "Wat dacht je van:"
+
+#: templates/gotan/recipes/recipe_detail_page.html:37
+msgid "Used products"
+msgstr "Gebruikte producten"
+
+#: templates/gotan/recipes/recipe_detail_page.html:61
+msgid "View product"
+msgstr "Bekijk product"
+
+#: templates/gotan/recipes/recipe_detail_page.html:88
+msgid "Related recipes"
+msgstr "Gerelateerde recepten"
+
+#: templates/gotan/search/search.html:23
+msgid "Press enter to search"
+msgstr "Druk op enter om te zoeken"
+
+#: templates/gotan/search/search.html:24
+msgid "Search..."
+msgstr "Zoeken..."
+
+#: templates/gotan/search/search.html:46
+msgid "Results found"
+msgstr "Resultaten gevonden"
+
+#: templates/gotan/search/search.html:67
+msgid "No results found"
+msgstr "Geen resultaten gevonden"
+
+#~ msgid "Show %(product_count)s products"
+#~ msgstr "Toon %(product_count)s producten"

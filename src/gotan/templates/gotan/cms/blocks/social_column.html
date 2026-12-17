@@ -1,0 +1,20 @@
+<div class="col-12 col-md-6" data-test-id="footer-social">
+    <div class="mt-0 l-footer__content-socialtitle u-text-align--center">{{ self.title }}</div>
+    <div class="row justify-content-center">
+        {% if self.tiktok_url %}
+            {% include 'gotan/cms/includes/social_link.html' with url=self.tiktok_url name="tiktok" %}
+        {% endif %}
+        {% if self.instagram_url %}
+            {% include 'gotan/cms/includes/social_link.html' with url=self.instagram_url name="instagram" %}
+        {% endif %}
+        {% if self.youtube_url %}
+            {% include 'gotan/cms/includes/social_link.html' with url=self.youtube_url name="youtube" %}
+        {% endif %}
+        {% if self.twitter_url %}
+            {% include 'gotan/cms/includes/social_link.html' with url=self.twitter_url name="twitter" %}
+        {% endif %}
+        {% if self.pinterest_url %}
+            {% include 'gotan/cms/includes/social_link.html' with url=self.pinterest_url name="pinterest" %}
+        {% endif %}
+    </div>
+</div>

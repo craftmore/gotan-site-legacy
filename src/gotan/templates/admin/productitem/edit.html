@@ -1,0 +1,8 @@
+{% extends "wagtailadmin/generic/edit.html" %}
+
+{% block before_form %}
+<div class="link" style="padding:.8em 3.5em">
+    <a class="button button-secondary button-small" aria-label="go to product ({{ object.product }})" href="{% url 'product:edit' object.product.pk %}">go to product ({{ object.product }})</a>
+</div>
+{{ block.super }}
+{% endblock %}

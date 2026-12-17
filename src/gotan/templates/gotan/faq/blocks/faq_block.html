@@ -1,0 +1,26 @@
+{% load wagtailcore_tags %}
+
+<div class="container u-block-margin" data-test-id="faq-component">
+    <div class="row">
+        <div class="col-12 col-xl-8 offset-xl-2">
+            <div class="c-faq-block" data-component="collapse">
+                {% include 'gotan/cms/includes/title_with_underline.html' with title=self.category_title extraClass="u-text-color--purple" %}
+
+                {% for item in items %}
+                <div class="c-faq-block__item" data-test-id="faq-item">
+                    <button class="c-faq-block__button u-text-align--left" type="button" data-target="#collapse_{{ forloop.counter0 }}" aria-expanded="false" aria-controls="collapse_{{ forloop.counter0 }}">
+                        <svg class="c-icon c-faq-block__icon c-faq-block__icon--plus u-pointer-events-none">
+                            <use class="u-pointer-events-none" xlink:href="#sprite-plus" href="#sprite-plus" />
+                        </svg>
+                        <svg class="c-icon c-faq-block__icon c-faq-block__icon--minus u-pointer-events-none">
+                            <use class="u-pointer-events-none" xlink:href="#sprite-minus" href="#sprite-minus" />
+                        </svg>
+                        <h5 class="my-0 u-pointer-events-none c-faq-block__button-text" data-test-id="question">{{ item.question }}</h5>
+                    </button>
+                    <div id="collapse_{{ forloop.counter0 }}" class="c-faq-block__answer u-text-align--left" data-test-id="answer">{{ item.answer|richtext }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>

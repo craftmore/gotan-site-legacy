@@ -1,0 +1,39 @@
+{% load wagtailcore_tags formation_tags %}
+
+<div class="container u-block-margin">
+    <div class="row">
+        <div class="col-12">
+            <div class="c-contact-form row">
+                <div class="c-contact-form__background u-mask"></div>
+                <div class="c-contact-form__intro{% if self.two_column %} col-md-4 offset-md-1{% else %} col-12 col-md-10 offset-md-1{% endif %}">
+                    <span class="c-contact-form__tagline">{{ self.tagline }}</span>
+                    <h2 class="c-contact-form__title c-title-underlined">
+                        <span class="c-title-underlined__title">{{ self.title }}</span>
+                        <svg class="d-block" width="100%" height="20px">
+                            <use xlink:href="#sprite-underline" href="#sprite-underline"></use>
+                        </svg>
+                    </h2>
+                    <p class="c-contact-form__text">{{ self.text }}</p>
+                </div>
+                <div class="c-contact-form__form u-mask{% if self.two_column %} col-md-5 offset-md-1{% else %} col-12 col-md-10 offset-md-1{% endif %}">
+                    <div class="c-contact-form__intro">
+                        <span class="c-contact-form__tagline">{{ self.tagline }}</span>
+                        <h2 class="c-contact-form__title c-title-underlined">
+                            <span class="c-title-underlined__title">{{ self.title }}</span>
+                            <svg class="d-block" width="100%" height="20px">
+                                <use xlink:href="#sprite-underline" href="#sprite-underline"></use>
+                            </svg>
+                        </h2>
+                        <p class="c-contact-form__text">{{ self.text }}</p>
+                    </div>
+
+                    <div data-component="contactform">
+                    {% for form in self.contact_form %}
+                    {% include_block form %}
+                    {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

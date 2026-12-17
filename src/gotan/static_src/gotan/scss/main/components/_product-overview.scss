@@ -1,0 +1,64 @@
+.c-product-overview {
+    &__item {
+        width: 100%;
+        margin-bottom: 20px;
+
+        &:hover {
+            .c-product-overview__item-title {
+                margin-top: 10px;
+
+                @include media-breakpoint-up(lg) {
+                    margin-top: 40px;
+                }
+            }
+        }
+
+        &:nth-child(3n + 2) {
+            @include media-breakpoint-up(lg) {
+                margin-top: 10px;
+            }
+        }
+    }
+
+    &__item-title {
+        @include typeset(h5);
+        transition: margin-top $default-transition;
+        margin-top: 15px;
+
+        @include media-breakpoint-up(sm) {
+            margin-top: 25px;
+        }
+
+        @include media-breakpoint-up(lg) {
+            @include typeset(h3);
+        }
+    }
+
+    &__button {
+        text-align: center;
+        background-color: $color-clear;
+        padding: 20px 20px 0;
+        background-image: url('../assets/images/product-overview-item-bg.png');
+        background-size: cover;
+        background-repeat: no-repeat;
+        height: 245px;
+        display: block;
+        width: 100%;
+
+        @include media-breakpoint-up(lg) {
+            height: 630px;
+            padding: 60px 50px 90px;
+        }
+    }
+
+    &__product-image {
+        height: 130px;
+        width: auto;
+        display: block;
+        margin: 0 auto;
+
+        @include media-breakpoint-up(lg) {
+            height: 300px;
+        }
+    }
+}

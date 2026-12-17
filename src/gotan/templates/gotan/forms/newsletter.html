@@ -1,0 +1,33 @@
+{% load i18n %}
+
+<form
+    class="c-form c-newsletter__form"
+    accept-charset="utf-8"
+    action="//interface.mailcampaigns.nl/interface/contactform.php?ref=p3IvoJy0Mz9loI82AGIsAwx1"
+    method="post"
+    id="sub_mc_form"
+    enctype="multipart/form-data"
+    name="sub_mc_form"
+    data-test-id="newsletter-form"
+>
+    <div class="c-form c-newsletter__form-row my-md-0">
+        <input type="hidden" name="ipaddress" value="87.233.96.181" />
+        <input
+            class="c-newsletter__input c-input u-image-border u-image-border--light my-2 my-lg-0"
+            value=""
+            required
+            placeholder="{% trans 'Your email address' %}"
+            type="text"
+            name="field_names[MjU2OQ==][]"
+            id="MjU2OQ"
+            data-validation="email"
+            aria-label="email" />
+        <button type="submit" class="submit u-mask u-mask--button c-button c-button--primary-purple c-newsletter__button my-2 my-md-0">
+            {% trans 'Sign up' %}
+            <svg class="c-icon c-button__icon">
+                <use xlink:href="#sprite-arrow-right" href="#sprite-arrow-right" />
+            </svg>
+        </button>
+        <div id="mc_feedback_message" class="mc_feedback_message"></div>
+    </div>
+</form>

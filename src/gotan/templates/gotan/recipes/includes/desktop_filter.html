@@ -1,0 +1,49 @@
+{% for recipe_filter in filters %}
+{% if recipe_filter.radio %}
+{# render radio version here #}
+<div class="c-filter col-12 col-md-6 col-lg-4 d-none d-lg-block" data-filter>
+    <input type="radio" class="c-filter__toggle-input" data-filter-toggle-input name="filter" id="filter_{{ recipe_filter.verbose|slugify }}">
+    <label for="filter_{{ recipe_filter.verbose|slugify }}" class="c-filter__toggle c-button c-button--primary-purple u-mask u-mask--button" data-filter-toggle>
+        <span class="c-filter__indicator" data-filter-indicator-desktop></span> {{ recipe_filter.verbose }} <span class="c-filter__total" data-filter-total-desktop></span>
+        <svg width="14" height="15">
+            <use xlink:href="#sprite-angle-down" href="#sprite-angle-down" />
+        </svg>
+    </label>
+    <div class="c-filter__list u-mask" data-filter-list="{{ recipe_filter.verbose }}">
+        {% for option in recipe_filter.options %}
+        {% if option.count >= 1 %}
+            <div class="c-filter__item mb-0" data-filter-element>
+                <input class="c-filter__input" type="radio" name="{{ recipe_filter.name }}" id="{{ option.verbose|slugify }}" value="{{ option.value }}"{% if option.active == True %} checked{% endif %}>
+                <label class="c-filter__button" for="{{ option.verbose|slugify }}" class="form-check-label">
+                    {{ option.verbose|default:option.value }}
+                </label>
+            </div>
+        {% endif %}
+    {% endfor %}
+    </div>
+</div>
+{% else %}
+{# render checkbow version here #}
+<div class="c-filter col-12 col-md-6 col-lg-4 d-none d-lg-block" data-filter>
+    <input type="radio" class="c-filter__toggle-input" data-filter-toggle-input name="filter" id="filter_{{ recipe_filter.verbose|slugify }}">
+    <label for="filter_{{ recipe_filter.verbose|slugify }}" class="c-filter__toggle c-button c-button--primary-purple u-mask u-mask--button" data-filter-toggle>
+        <span class="c-filter__indicator" data-filter-indicator-desktop></span> {{ recipe_filter.verbose }} <span class="c-filter__total" data-filter-total-desktop></span>
+        <svg width="14" height="15">
+            <use xlink:href="#sprite-angle-down" href="#sprite-angle-down" />
+        </svg>
+    </label>
+    <div class="c-filter__list u-mask" data-filter-list="{{ recipe_filter.verbose }}">
+        {% for option in recipe_filter.options %}
+        {% if option.count >= 1 %}
+            <div class="c-filter__item mb-0" data-filter-element>
+                <input class="c-filter__input" type="checkbox" name="{{ recipe_filter.name }}" id="{{ option.verbose|slugify }}" value="{{ option.value }}"{% if option.active == True %} checked{% endif %}>
+                <label class="c-filter__button{% if option.value == 'fish' or option.value == 'meat' or option.value == 'vegetarian' %} c-filter__button--{{ option.value }}{% endif %}" for="{{ option.verbose|slugify }}" class="form-check-label">
+                    {{ option.verbose|default:option.value }}
+                </label>
+            </div>
+        {% endif %}
+    {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endfor %}

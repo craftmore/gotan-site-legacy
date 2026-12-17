@@ -1,0 +1,93 @@
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the Feature component.
+// -----------------------------------------------------------------------------
+
+$textblock-offset-lg: -110px;
+
+.c-feature {
+    position: relative;
+    align-items: center;
+    margin-bottom: 30px;
+
+    @include media-breakpoint-up(md) {
+        display: flex;
+        height: 1080px;
+    }
+
+    @include media-breakpoint-up(md) {
+        margin-bottom: 150px;
+    }
+
+    &__background {
+        position: relative;
+
+        @include media-breakpoint-up(md) {
+            @include position(
+                absolute,
+                $component-side-offset-xs $component-side-offset-xs $component-side-offset-xs $component-side-offset-xs
+            );
+        }
+
+        @include media-breakpoint-up(xl) {
+            @include position(
+                absolute,
+                $component-side-offset $component-side-offset $component-side-offset $component-side-offset
+            );
+        }
+    }
+
+    &__textblock {
+        position: relative;
+        z-index: map-get($z-index, default);
+        color: $color-clear;
+        background-color: $color-purple;
+        padding: 35px 30px;
+        margin-top: -15px;
+
+        @include media-breakpoint-up(md) {
+            margin-top: 0;
+            width: 400px;
+        }
+
+        @include media-breakpoint-up(lg) {
+            padding: 70px 60px;
+            width: 500px;
+        }
+
+        @include media-breakpoint-up(xl) {
+            padding: 100px 120px;
+            width: 700px;
+        }
+
+        &--alt {
+            color: $color-purple-grey;
+            background-color: $color-clear;
+        }
+
+        &--left {
+            @include media-breakpoint-up(md) {
+                @include position(absolute, null null $textblock-offset-lg 10%);
+            }
+        }
+
+        &--right {
+            @include media-breakpoint-up(md) {
+                @include position(absolute, null 10% $textblock-offset-lg null);
+            }
+        }
+
+        &-subtitle {
+            margin-bottom: 24px;
+        }
+
+        &-cta {
+            margin-top: 80px;
+        }
+    }
+
+    &__richtext {
+        .c-feature__textblock--alt & {
+            color: $color-purple-grey;
+        }
+    }
+}

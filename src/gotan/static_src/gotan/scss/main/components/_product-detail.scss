@@ -1,0 +1,76 @@
+.c-product-detail {
+    .c-button--back {
+        background-color: $color-body;
+        top: 30px;
+
+        @include media-breakpoint-up(lg) {
+            background-color: transparent;
+        }
+    }
+
+    .c-qa-block {
+        padding-top: 200px;
+    }
+
+    &__tab-list {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__tab {
+        opacity: .3;
+        cursor: pointer;
+        margin-right: 20px;
+        position: relative;
+
+        svg {
+            @include position(absolute, null 0 null 0);
+            display: none;
+            transform: rotate(5deg);
+        }
+
+        &--active {
+            opacity: 1;
+
+            svg {
+                display: block;
+            }
+        }
+    }
+
+    &__pane {
+        display: none;
+
+        &--active {
+            display: block;
+        }
+    }
+
+    &__usps {
+        background-image: url('../assets/images/circle.png');
+        background-repeat: no-repeat;
+        background-size: cover;
+        width: calc(100% + 20px);
+        height: 200px;
+        display: block;
+        margin-left: -10px;
+    }
+
+    &__usp-list {
+        display: flex;
+        height: 100%;
+        align-items: center;
+        justify-content: space-evenly;
+    }
+
+    &__right-pane {
+        margin-right: -70px;
+
+        .l-page__title {
+            word-break: break-word;
+        }
+    }
+}

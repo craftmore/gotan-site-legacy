@@ -1,0 +1,18 @@
+.c-story {
+
+    &__content {
+        margin-top: 16px;
+
+        @include media-breakpoint-up(md) {
+            margin-top: 112px;
+        }
+
+        @include media-breakpoint-up(xl) {
+            margin-top: 70px;
+        }
+
+        &--title {
+            margin-bottom: 96px;
+        }
+    }
+}

@@ -1,0 +1,55 @@
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the Recipe Randomizer block
+// -----------------------------------------------------------------------------
+
+.c-randomize-block {
+    background-color: $color-purple;
+    padding: 30px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    flex: 1 0 0%;
+    max-width: 100%;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(0 2%, 9% 0, 100% 0, 100% 83%, 100% 100%, 19% 100%, 2% 98%, 2% 98%, 0 20%);
+
+    @include media-breakpoint-up(xl) {
+        padding: 40px 50px;
+        justify-content: space-between;
+    }
+
+    &__btn {
+        border-color: $color-yellow;
+        padding: 15px 20px;
+
+        @include media-breakpoint-up(md) {
+            margin-left: 20px;
+        }
+
+        @include media-breakpoint-up(lg) {
+            padding: 20px 40px;
+        }
+
+        @include media-breakpoint-up(xl) {
+            padding: 20px 60px;
+        }
+    }
+
+    &__title {
+        border-color: $color-yellow;
+        color: $color-clear;
+        margin-bottom: 16px;
+    }
+
+    &__icon {
+        margin-left: 10px;
+        width: 36px;
+        height: 22px;
+
+        @include media-breakpoint-up(md) {
+            margin-left: 10px;
+            width: 45px;
+            height: 28px;
+        }
+    }
+}

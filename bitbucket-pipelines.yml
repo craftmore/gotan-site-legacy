@@ -1,0 +1,283 @@
+image: nikolaik/python-nodejs:python3.14-nodejs26
+
+definitions:
+  setup: &setupCLI export AWS_REGION=eu-west-1 &&
+    export REGION=eu-west-1 &&
+    export AWS_ROLE_ARN=arn:aws:iam::787114589912:role/bitbucket-runner &&
+    export AWS_WEB_IDENTITY_TOKEN_FILE=$(pwd)/web-identity-token &&
+    export PROFILE=go-tan &&
+    export PROJECT=website &&
+    echo $BITBUCKET_STEP_OIDC_TOKEN > $(pwd)/web-identity-token &&
+    pip install awscli && pip install --upgrade ecs-deploy
+  services:
+    postgres:
+      image: postgres:17-alpine
+      environment:
+        POSTGRES_DB: postgres
+        POSTGRES_USER: postgres
+        POSTGRES_PASSWORD: postgres
+
+pipelines:
+  default:
+    - step:
+        name: validate
+        script:
+          - make validate_version
+
+    - parallel:
+        steps:
+          - step:
+              name: install backend
+              script:
+                - pip install --upgrade "pip>=26.2.2"
+                - pip install --upgrade virtualenv
+                - virtualenv --copies .env
+                - source .env/bin/activate
+                - make requirements
+              artifacts:
+                paths:
+                  - .env/**
+          - step:
+              name: install frontend
+              script:
+                - npm install --no-save
+              caches:
+                - node
+              artifacts:
+                paths:
+                  - node_modules/**
+
+    - parallel:
+        steps:
+          - step:
+              name: lint backend
+              script:
+                - source .env/bin/activate
+                - pip install tox
+                - tox -e lint
+          - step:
+              name: lint frontend
+              script:
+                - npm run lint
+          - step:
+              name: test backend
+              script:
+                - export POSTGRES_DB="postgres"
+                - export POSTGRES_USER="postgres"
+                - export POSTGRES_PASSWORD="postgres"
+                - export DATABASE_URL="postgres://postgres:postgres@127.0.0.1:5432/postgres"
+                - source .env/bin/activate
+                - pip install tox
+                - tox -e unit
+              services:
+                - postgres
+
+    - step:
+        name: package
+        script:
+          - source .env/bin/activate
+          - make package
+        artifacts:
+          paths:
+            - dist/**
+
+    - stage:
+        name: docker build
+        steps:
+          - step:
+              image: amazon/aws-cli
+              oidc: true
+              name: docker build and push
+              script:
+                - yum -y install jq
+                - PROJECT=$(jq -r ".name" package.json)
+                - TAG="ci-$BITBUCKET_COMMIT"
+                - docker build -t website-default:$TAG .
+                - pipe: atlassian/aws-ecr-push-image:2.3.0
+                  variables:
+                    AWS_DEFAULT_REGION: "eu-west-1"
+                    AWS_OIDC_ROLE_ARN: "arn:aws:iam::787114589912:role/bitbucket-runner"
+                    TAGS: $TAG
+                    IMAGE_NAME: website-default
+              services:
+                - docker
+
+    - stage:
+        name: deploy to test
+        trigger: manual
+        deployment: test
+        steps:
+          - step:
+              name: deploy to test
+              image: docker:stable
+              oidc: true
+              script:
+                - apk add --no-cache curl jq py-pip
+                - *setupCLI
+                - PROJECT=$(jq -r ".name" package.json)
+                - TAG="ci-$BITBUCKET_COMMIT"
+                - ecs deploy website-tst website-tst-default --region "eu-west-1" --timeout 900 --tag $TAG -i website-default 787114589912.dkr.ecr.eu-west-1.amazonaws.com/website-default:$TAG
+    
+    - stage:
+          name: deploy to acc
+          trigger: manual
+          deployment: staging
+          steps:
+            - step:
+                name: deploy to acc
+                image: docker:stable
+                oidc: true
+                script:
+                  - apk add --no-cache curl jq py-pip
+                  - *setupCLI
+                  - PROJECT=$(jq -r ".name" package.json)
+                  - TAG="ci-$BITBUCKET_COMMIT"
+                  - ecs deploy website-acc website-acc-default --region "eu-west-1" --timeout 900 --tag $TAG -i website-default 787114589912.dkr.ecr.eu-west-1.amazonaws.com/website-default:$TAG            
+  branches:
+    master:
+      - step:
+          name: validate
+          script:
+            - make validate_version
+
+      - parallel:
+          steps:
+            - step:
+                name: install backend
+                script:
+                  - pip install --upgrade "pip>=26.2.2"
+                  - pip install --upgrade virtualenv
+                  - virtualenv --copies .env
+                  - source .env/bin/activate
+                  - make requirements
+                artifacts:
+                  paths:
+                    - .env/**
+            - step:
+                name: install frontend
+                script:
+                  - npm install --no-save
+                caches:
+                  - node
+                artifacts:
+                  paths:
+                    - node_modules/**
+      - parallel:
+          steps:
+            - step:
+                name: lint backend
+                script:
+                  - source .env/bin/activate
+                  - pip install tox
+                  - tox -e lint
+            - step:
+                name: lint frontend
+                script:
+                  - npm run lint
+            - step:
+                name: test backend
+                script:
+                  - export POSTGRES_DB="postgres"
+                  - export POSTGRES_USER="postgres"
+                  - export POSTGRES_PASSWORD="postgres"
+                  - export DATABASE_URL="postgres://postgres:postgres@127.0.0.1:5432/postgres"
+                  - source .env/bin/activate
+                  - pip install tox
+                  - tox -e unit
+                services:
+                  - postgres
+
+      - step:
+          name: package
+          script:
+            - source .env/bin/activate
+            - make package
+          artifacts:
+            paths:
+              - dist/**
+
+      - stage:
+          name: docker build
+          steps:
+            - step:
+                image: amazon/aws-cli
+                oidc: true
+                name: docker build and push
+                script:
+                  - yum -y install jq
+                  - PROJECT=$(jq -r ".name" package.json)
+                  - TAG="ci-$BITBUCKET_COMMIT"
+                  - docker build -t website-default:$TAG .
+                  - pipe: atlassian/aws-ecr-push-image:2.3.0
+                    variables:
+                      AWS_DEFAULT_REGION: "eu-west-1"
+                      AWS_OIDC_ROLE_ARN: "arn:aws:iam::787114589912:role/bitbucket-runner"
+                      TAGS: $TAG
+                      IMAGE_NAME: website-default
+                services:
+                  - docker
+
+      - stage:
+          name: deploy to test
+          trigger: manual
+          deployment: test
+          steps:
+            - step:
+                name: deploy to test
+                image: docker:stable
+                oidc: true
+                script:
+                  - apk add --no-cache curl jq py-pip
+                  - *setupCLI
+                  - PROJECT=$(jq -r ".name" package.json)
+                  - TAG="ci-$BITBUCKET_COMMIT"
+                  - ecs deploy website-tst website-tst-default --region "eu-west-1" --timeout 900 --tag $TAG -i website-default 787114589912.dkr.ecr.eu-west-1.amazonaws.com/website-default:$TAG
+
+      - stage:
+          name: deploy to acc
+          trigger: manual
+          deployment: staging
+          steps:
+            - step:
+                name: deploy to acc
+                image: docker:stable
+                oidc: true
+                script:
+                  - apk add --no-cache curl jq py-pip
+                  - *setupCLI
+                  - PROJECT=$(jq -r ".name" package.json)
+                  - TAG="ci-$BITBUCKET_COMMIT"
+                  - ecs deploy website-acc website-acc-default --region "eu-west-1" --timeout 900 --tag $TAG -i website-default 787114589912.dkr.ecr.eu-west-1.amazonaws.com/website-default:$TAG
+
+      - stage:
+          name: deploy to prod
+          trigger: manual
+          deployment: production
+          steps:
+            - step:
+                name: deploy to prod
+                image: docker:stable
+                oidc: true
+                script:
+                  - apk add --no-cache curl jq py-pip
+                  - *setupCLI
+                  - PROJECT=$(jq -r ".name" package.json)
+                  - TAG="ci-$BITBUCKET_COMMIT"
+                  - ecs deploy website-prd website-prd-default --region "eu-west-1" --timeout 900 --tag $TAG -i website-default 787114589912.dkr.ecr.eu-west-1.amazonaws.com/website-default:$TAG
+
+  custom:
+    "deploy to prod":
+      - stage:
+          name: deploy to prod
+          deployment: production
+          steps:
+            - step:
+                name: deploy to prod
+                image: docker:stable
+                oidc: true
+                script:
+                  - apk add --no-cache curl jq py-pip
+                  - *setupCLI
+                  - PROJECT=$(jq -r ".name" package.json)
+                  - TAG="ci-$BITBUCKET_COMMIT"
+                  - ecs deploy website-prd website-prd-default --region "eu-west-1" --timeout 900 --tag $TAG -i website-default 787114589912.dkr.ecr.eu-west-1.amazonaws.com/website-default:$TAG

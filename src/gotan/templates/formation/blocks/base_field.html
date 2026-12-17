@@ -1,0 +1,19 @@
+<div class="c-form__group{% if errors %} c-form__group--error{% endif %}" data-test-id="c-form__group-{{ self.name }}">
+    {% block label_tag %}
+    <label class="c-form__label" for="{{ field_id }}">{{ self.label }}{% if self.is_required %} <sup class="c-form__required">*</sup>{% endif %}</label>
+    {% endblock %}
+
+    {% block input_tag %}
+    <input id="{{ field_id }}" name="{{ self.name }}" type="text" />
+    {% endblock input_tag %}
+
+    {% if errors %}
+    <ul class="c-form__field-error">
+        {% for error in errors %}
+        <li>{{ error }}</li>
+        {% endfor %}
+    </ul>
+    {% elif self.help_text %}
+    <span class="c-form__help-text">{{ self.help_text }}</span>
+    {% endif %}
+</div>

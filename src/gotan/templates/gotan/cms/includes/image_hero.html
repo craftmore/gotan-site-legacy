@@ -1,0 +1,24 @@
+{% load wagtailimages_tags i18n %}
+
+<div class="c-hero c-hero--imgonly" data-test-id="image-hero-component" data-component="scrollto">
+    <figure class="c-figure c-hero__background u-mask">
+        {% image self.image fill-1920x970 class="c-figure__image" %}
+    </figure>
+
+    <div class="container c-hero__container" data-test-id="image-hero-title">
+        <div class="px-0 col-12 col-lg-10 offset-lg-1">
+            <h1 class="u-text-color--white u-text-align--center c-hero__container--title clearfix">{{ self.title }}</h1>
+            <div class="row justify-content-center">
+                <div class="col-auto c-badge u-mask u-mask--button">
+                    <h2 class="c-hero__subtitle my-0 u-text-align--center u-text-color--white">
+                        {{ people_count }} {% if people_count < 2 %}{% trans "Person" %}{% else %}{% trans "People" %}{% endif %}  -
+                        {{ minute_count }} {% if minute_count < 2 %}{% trans "Minute" %}{% else %}{% trans "Minutes" %}{% endif %}
+                    </h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="d-none d-md-block" data-scroll-end>
+        {% include 'gotan/cms/includes/hero_button.html' %}
+    </div>
+</div>

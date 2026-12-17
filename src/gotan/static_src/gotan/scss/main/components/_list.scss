@@ -1,0 +1,38 @@
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the HTML Lists
+// -----------------------------------------------------------------------------
+
+.rich-text {
+    ul {
+        padding-inline-start: 22px;
+        list-style-image: url('#{map-get($sprites, "hexagon")}');
+    
+        li {
+            padding: 0 3px 12px;
+        }
+    }
+    
+    ol {
+        counter-reset: myCounter;
+        margin-left: 0;
+        padding-left: 0;
+    
+        li {
+            position: relative;
+            padding-left: 40px;
+            margin: 10px 0 32px;
+            list-style: none;
+    
+            &::before {
+                content: counter(myCounter);
+                counter-increment: myCounter;
+                position: absolute;
+                top: 0;
+                left: 0;
+                @include typeset(h4);
+                font-family: $font-stack-heading;
+                color: $color-purple-dark;
+            }
+        }
+    }
+}

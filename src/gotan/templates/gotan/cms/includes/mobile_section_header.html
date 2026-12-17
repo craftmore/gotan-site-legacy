@@ -1,0 +1,22 @@
+{% load static i18n %}
+
+<div class="l-navigation-xs-header-block">
+    <button class="l-navigation-xs-header-block__button u-text-color--white" type="button" data-menu-item-back-button data-target="mobile-{{ pk }}">
+        <svg class="u-margin-right-10 u-opacity-50" width="14" height="15">
+            <use xlink:href="#sprite-arrow-left" href="#sprite-arrow-left" />
+        </svg>
+        <span class="ml-2 mt-1">
+            {% if previous_title %}
+                {{ previous_title }}
+            {% else %}
+                {% trans "Main" %}
+            {% endif %}
+        </span>
+    </button>
+    <div class="l-navigation-xs-header-block__title">
+        <div class="l-navigation-xs-header-block__image">
+            <img class="l-header__image u-image-fluid" src="{% static 'gotan/assets/images/han_go_profile.png' %}" alt="Han Go Image" />
+        </div>
+        <h4 class="my-0 ml-2 u-text-color--white">{{ title }}</h4>
+    </div>
+</div>

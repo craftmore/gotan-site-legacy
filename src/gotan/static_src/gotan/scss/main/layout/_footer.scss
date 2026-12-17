@@ -1,0 +1,103 @@
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the footer of the site/application.
+// -----------------------------------------------------------------------------
+
+.l-footer {
+    position: relative;
+    padding-top: 20px;
+    background-color: $color-footer;
+    z-index: map-get($z-index, stack);
+
+    &__border {
+        width: 100%;
+        height: 20px;
+        transform: rotate(180deg);
+        @include position(absolute, -10px 0 null 0);
+
+        @include media-breakpoint-up(lg) {
+            @include position(absolute, -5px 0 null 0);
+        }
+
+        @include media-breakpoint-up(xl) {
+            @include position(absolute, 0 0 null 0);
+        }
+    }
+
+    &__logo {
+        height: auto;
+        max-width: 80px;
+        transform: translate(50%, 0);
+        @include position(absolute, -30px 50% null null);
+
+        @include media-breakpoint-up(md) {
+            max-width: 220px;
+        }
+    }
+
+    &__content {
+        color: $color-purple-dark;
+        padding-top: 136px;
+        padding-bottom: 46px;
+
+        @include media-breakpoint-up(md) {
+            padding-top: 240px;
+            padding-bottom: 100px;
+        }
+
+        &-contact {
+            margin-bottom: 38px;
+        }
+
+        &-contacttitle {
+            margin-bottom: 12px;
+            font-family: $font-stack-heading;
+            @include typeset(h4);
+
+            @include media-breakpoint-up(lg) {
+                @include typeset(h3);
+                margin-bottom: 40px;
+            }
+        }
+
+        &-socialtitle {
+            margin-bottom: 24px;
+            font-family: $font-stack-heading;
+            @include typeset(h4);
+
+            @include media-breakpoint-up(lg) {
+                @include typeset(h3);
+                margin-bottom: 40px;
+            }
+        }
+    }
+
+    &__social-link {
+        &:not(:first-of-type) {
+            margin-left: 10px;
+        }
+    }
+
+    &__social-link-icon {
+        @include size(60px);
+        color: $color-purple-dark;
+        transition: color $default-transition;
+
+        @include media-breakpoint-up(md) {
+            @include size(80px);
+        }
+
+        &:hover {
+            color: $color-purple;
+        }
+    }
+
+    &__legal {
+        padding-bottom: 30px;
+        font-size: 1.175rem;
+
+        @include media-breakpoint-up(md) {
+            padding-top: 75px;
+            padding-bottom: 70px;
+        }
+    }
+}

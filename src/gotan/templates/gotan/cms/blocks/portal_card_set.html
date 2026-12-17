@@ -1,0 +1,21 @@
+{% load wagtailcore_tags %}
+
+<section class="c-portal-card-block container u-block-margin">
+    <div class="c-card-row row d-block clearfix">
+        {% for card in self.cards %}
+            {% with count=self.cards|length %}
+                {% if count == 2 %}
+                    {% include 'gotan/cms/includes/portal_cards/portal_cards_2.html' %}
+                {% elif count == 3 %}
+                    {% include 'gotan/cms/includes/portal_cards/portal_cards_3.html' %}
+                {% elif count == 4 %}
+                    {% include 'gotan/cms/includes/portal_cards/portal_cards_4.html' %}
+                {% elif count == 5 %}
+                    {% include 'gotan/cms/includes/portal_cards/portal_cards_5.html' %}
+                {% else %}
+                    {% include 'gotan/cms/includes/portal_cards/portal_cards_6.html' %}
+                {% endif %}
+            {% endwith %}
+        {% endfor %}
+    </div>
+</section>

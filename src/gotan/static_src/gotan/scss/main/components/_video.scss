@@ -1,0 +1,104 @@
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the video component.
+// -----------------------------------------------------------------------------
+@use "sass:math";
+
+.c-video-wrapper {
+    position: relative;
+
+    &__overlay {
+        position: absolute;
+        width: 100%;
+        right: 0;
+        left: 0;
+        top: -10px;
+        bottom: -10px;
+        z-index: map-get($z-index, default);
+        color: $color-clear;
+        transition: color $default-transition;
+        cursor: pointer;
+
+        &:hover {
+            color: $color-purple;
+
+            .c-video-wrapper__button-icon {
+                opacity: .5;
+            }
+        }
+    }
+
+    &__button-icon {
+        position: absolute;
+        top: calc(50% - 50px);
+        left: calc(50% - 50px);
+        z-index: 2;
+        width: 100px;
+        height: 100px;
+        opacity: 1;
+        transition: opacity $default-transition;
+    }
+}
+
+.c-video {
+    position: relative;
+    display: block;
+    padding: 0;
+    overflow: hidden;
+
+    &::before {
+        display: block;
+        content: '';
+    }
+
+    width: 100%;
+    height: 255px;
+
+    @include media-breakpoint-up(sm) {
+        height: 285px;
+    }
+
+    @include media-breakpoint-up(md) {
+        height: 385px;
+    }
+
+    @include media-breakpoint-up(lg) {
+        height: 520px;
+    }
+
+    @include media-breakpoint-up(xl) {
+        height: 810px;
+    }
+
+    iframe,
+    embed,
+    object,
+    video {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        border: 0;
+        padding: 0 $grid-gutter-width*0.5;
+    }
+
+    &__title-wrapper{
+        text-align: center;
+    }
+}
+
+.embed-responsive-highlight {
+    &::before {
+        padding-top: 67.23%;
+    }
+}
+
+@each $embed-responsive-aspect-ratio in $embed-responsive-aspect-ratios {
+    $embed-responsive-aspect-ratio-x: nth($embed-responsive-aspect-ratio, 1);
+    $embed-responsive-aspect-ratio-y: nth($embed-responsive-aspect-ratio, 2);
+
+    .embed-responsive-#{$embed-responsive-aspect-ratio-x}by#{$embed-responsive-aspect-ratio-y} {
+        &::before {
+            padding-top: percentage($embed-responsive-aspect-ratio-y / $embed-responsive-aspect-ratio-x);
+        }
+    }
+}

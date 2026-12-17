@@ -1,0 +1,29 @@
+{% load i18n %}
+
+<div class="container u-block-margin c-related-items" data-component="slider">
+    <div class="row">
+        <div class="col-12 u-text-align--center mb-3 mb-xl-5">
+            {% include 'gotan/cms/includes/title_with_underline.html' with title=self.title %}
+            <p class="mb-0">{{ self.sub_title }}</p>
+        </div>
+    </div>
+    <div class="row" data-slider-cards="{{ block_id }}">
+        {% for recipe in recipes %}
+            <div class="col-12{% if self.recipes|length == 2 %} col-lg-6 c-related-items--2{% else %} col-lg-4 c-related-items--3{% endif %}{% if self.recipes|length == 3 %} c-recipe-card--move-down{% endif %}">
+                {% include 'gotan/recipes/includes/recipe_card.html' %}
+            </div>
+        {% endfor %}
+    </div>
+    <div class="row">
+        <div class="col-12 u-text-align--center mt-0 mt-lg-5">
+            <a href="{{ self.recipe_page.url }}" class="c-button c-button--primary-purple u-mask u-mask--button ">
+                {% trans 'View all recipes' %}
+                <svg class="ml-3" width="15" height="15">
+                    <use xlink:href="#sprite-arrow-right" href="#sprite-arrow-right" />
+                </svg>
+            </a>
+        </div>
+    </div>
+</div>
+
+

@@ -1,0 +1,292 @@
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the Timeline component.
+// -----------------------------------------------------------------------------
+
+.c-timeline-wrapper {
+    @include reset-width;
+}
+
+.timeline-container {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.timeline {
+    width: 100%;
+    position: relative;
+
+    @include media-breakpoint-up(lg) {
+        margin-top: 26px;
+    }
+
+    .slick-list {
+        height: 100%;
+        overflow: visible;
+        margin-right: 40px;
+
+        @media (min-width: 1080px) {
+            padding: 0 10px;
+        }
+    }
+
+    .slick-slide {
+        margin: 0 10px 5px;
+
+        @include media-breakpoint-up(lg) {
+            margin: 0 10px;
+        }
+    }
+
+    .slick-track {
+        height: 100%;
+    }
+
+    .slick-disabled {
+        display: none !important; // stylelint-disable-line declaration-no-important
+    }
+
+    .slick-prev {
+        left: 23%;
+        
+        &::before {
+            background-image: url('#{map-get($sprites, "arrow-left-purple")}');
+        }
+    }
+    
+    .slick-next {
+        right: 23%;
+        
+        &::before {
+            background-image: url('#{map-get($sprites, "arrow-right-purple")}');
+            
+        }
+    }
+
+    .slick-prev,
+    .slick-next {
+        z-index: map-get($z-index, default);
+        border: 4px solid $color-purple;
+        padding: 5px 5px 0;
+        @include size(70px);
+        transition: opacity $default-transition, border $default-transition;
+
+        &:hover:not(:disabled) {
+            border: 4px solid rgba($color-purple, .5);
+        }
+
+        &::before {
+            content: '' !important; // stylelint-disable-line declaration-no-important
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 18px;
+            height: 14px;
+            transform: translate(-50%, -50%);
+            opacity: 1;
+            display: none;
+
+            @include media-breakpoint-up(lg) {
+                display: block;
+            }
+        }
+    }
+
+    .slick-current {
+        &::after {
+            background-color: rgba($color-purple, 0);
+        }
+
+        .timeline-year {
+            opacity: 1;
+        }
+
+        .timeline-slide__content {
+            opacity: 1;
+        }
+    }
+}
+
+.timeline-slider {
+    height: 100%;
+    margin: 0 -20px;
+
+    .slick-prev,
+    .slick-next {
+        top: 106%;
+    }
+}
+
+.timeline-slide {
+    position: relative;
+    overflow: hidden;
+    background-repeat: no-repeat;
+    outline: none;
+    background-size: auto 400px, cover;
+    background-position: top;
+    margin: 0 24px;
+    width: 80%;
+    z-index: 1;
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba($color-purple, .8);
+        z-index: 2;
+    }
+
+    &__content {
+        z-index: 5;
+        position: absolute;
+        top: 220px;
+        background: $color-clear;
+        width: 80%;
+        left: 50%;
+        transform: translate(-50%, 0);
+        padding: 40px;
+        opacity: 0;
+        transition: opacity $default-transition;
+        @media (max-width: 500px) {
+            width: 100%;
+        }
+    }
+}
+
+.timeline-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.timeline-year {
+    z-index: 5;
+    font-size: 35px;
+    color: $color-clear;
+    background: $color-orange;
+    padding: 15px 26px;
+    transition: opacity $default-transition;
+    position: absolute;
+    right: 0;
+    opacity: 0;
+}
+
+.timeline-nav {
+    overflow: hidden;
+
+    max-width: 40%;
+    margin: 0 auto;
+
+    &__mobile {
+        top: -30px;
+        margin: 0 -20px 0 -15px;
+        max-width: calc(100% + 35px);
+    }
+
+    .slick-initialized {
+        overflow: hidden;
+    }
+
+    .slick-list {
+        margin-right: 40px;
+
+        @include media-breakpoint-up(lg) {
+            margin-right: 0;
+        }
+
+        &::after,
+        &::before {
+            @include position(absolute, 0 null 0 0);
+            background-image: linear-gradient(270deg, rgba($color-fade-timeline-indicator, 0), rgba($color-fade-timeline-indicator, 1));
+            z-index: map-get($z-index, default);
+            display: block;
+            content: '';
+            width: 40px;
+            pointer-events: none;
+
+            @include media-breakpoint-up(lg) {
+                width: 150px;
+            }
+        }
+
+        &::after {
+            @include media-breakpoint-up(lg) {
+                @include position(absolute, 0 0 0 auto);
+                background-image: linear-gradient(90deg, rgba($color-fade-timeline-indicator, 0), rgba($color-fade-timeline-indicator, 1));
+            }
+        }
+    }
+
+    .slick-slide {
+        &::before {
+            background-color: rgba($color-purple, .5);
+            content: '';
+            display: block;
+            height: 2px;
+            left: 126%;
+            width: 35px;
+            transform: translate(-10%, 0);
+            position: relative;
+            top: 52px;
+            margin: 0 13px;
+
+            @include media-breakpoint-up(lg) {
+                left: 82%;
+                width: 105px;
+            }
+        }
+    }
+
+    &__item {
+        @include typeset(paragraph-small);
+        font-family: $font-stack-heading;
+        width: auto;
+        height: auto;
+        text-align: center;
+        background: transparent;
+        color: $color-purple-dark;
+        margin: 15px 25px 25px;
+
+        position: relative;
+        outline: none;
+        cursor: pointer;
+
+        @include media-breakpoint-up(lg) {
+            margin: 10px 25px 45px;
+        }
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 10px;
+            border-radius: 100%;
+            background-color: $color-purple;
+            transition: background-color $default-transition,
+                box-shadow $default-transition,
+                transform $default-transition;
+
+            @include media-breakpoint-up(lg) {
+                margin-top: 5px;
+            }
+
+            .slick-current & {
+                transform: translateX(-50%) scale(1.2);
+                background-color: $color-orange;
+                box-shadow: 0 0 0 4px rgba($color-orange, .4);
+
+                @include media-breakpoint-up(lg) {
+                    background-color: $color-purple;
+                    box-shadow: 0 0 0 4px rgba($color-purple, .4);
+                }
+            }
+        }
+    }
+}

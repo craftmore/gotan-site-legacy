@@ -1,0 +1,5 @@
+{% load wagtailcore_tags %}
+
+{% for column in self.columns %}
+    {% include_block column %}
+{% endfor %}

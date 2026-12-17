@@ -1,0 +1,16 @@
+{% load i18n wagtailimages_tags %}
+
+<div class="container">
+    <div class="d-flex flex-column align-items-center">
+        <h2 class="mb-3 mt-2 u-text-color--white">{% trans 'What do you think about:' %}</h2>
+    </div>
+    <div class="row">
+        {% if result %}
+            {% for recipe in result %}
+            <div class="col-12 col-md-6 col-lg-4 mb-3">
+                {% include 'gotan/recipes/includes/recipe_card.html' %}
+            </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+</div>

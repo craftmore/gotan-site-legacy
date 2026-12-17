@@ -1,0 +1,18 @@
+{% load wagtailimages_tags wagtailimages_tags i18n %}
+{% load pages_tags %}
+
+<div class="c-product-side-hero{% if layout == 'left' %} c-product-side-hero--right u-mask--inverted{% else %} c-product-side-hero--left u-mask{% endif %}" data-sticky-bit>
+    {% render_ingredient %}
+    <figure class="c-figure c-product-side-hero__figure">
+        {% image object.last_image width-500 class="c-figure__image c-product-side-hero__image" %}
+    </figure>
+
+    <div class="c-product-side-hero__content d-md-none">
+        {% if object.is_new %}
+        <div class="col-auto c-badge c-badge--small d-inline-block u-mask u-mask--button" style="background-color: {{ object.category.color_code }};">
+            <h5 class="my-0 u-text-align--center u-text-color--white">{% trans 'New' %}</h5>
+        </div>
+        {% endif %}
+        <h1 class="mt-3 l-page__title u-text-color--white">{{ object.name }}</h1>
+    </div>
+</div>

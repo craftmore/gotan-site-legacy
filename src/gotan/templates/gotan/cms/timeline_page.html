@@ -1,0 +1,40 @@
+{% extends 'gotan/layout.html' %}
+{% load wagtailcore_tags static %}
+{% load pages_tags %}
+
+{% block content %}
+<div class="l-page l-page--offset u-overflow-hidden">
+    <div class="container c-timeline-wrapper" data-component="timeline">
+        <div class="timeline">
+            <div class="d-none d-lg-block">
+                {% render_ingredient %}
+            </div>
+
+            <div class="timeline-nav timeline-nav__mobile d-block d-lg-none" data-slider-dots>
+                {% for child in self.timeline %}
+                    <div class="timeline-nav__item">{{ child.value.subtitle }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="timeline-wrapper">
+                <div class="timeline-slider" data-slider>
+                    {{ self.timeline }}
+                </div>
+                <div class="d-lg-none">
+                    {% render_ingredient %}
+                </div>
+            </div>
+
+            <div class="timeline-nav d-none d-lg-block" data-slider-dots>
+                {% for child in self.timeline %}
+                    <div class="timeline-nav__item">{{ child.value.subtitle }}</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}
+
+{% block footer %}
+{% endblock footer %}

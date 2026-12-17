@@ -1,0 +1,29 @@
+.c-share {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 20px;
+
+    &__item {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 64px;
+        height: 64px;
+        flex: 0 0 64px;
+        background: $color-purple;
+        border-radius: 100%;
+        border: 0;
+        cursor: pointer;
+        transition: background .3s ease-in-out;
+
+        &:hover {
+            background: $color-purple-dark;
+        }
+
+        .icon {
+            width: 30px;
+            height: 30px;
+            color: $color-clear;
+        }
+    }
+}

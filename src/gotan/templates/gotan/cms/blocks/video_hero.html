@@ -1,0 +1,24 @@
+{% load wagtailimages_tags %}
+
+<div class="c-hero" data-test-id="video-hero-component" data-component="scrollto">
+    {% if self.video %}
+    <div class="c-hero__video d-none d-lg-block u-mask" data-test-id="video-hero-video">
+        <video class="c-hero__video-object" data-video autoplay loop muted>
+            <source src="{{ self.video.file.url }}" type="video/mp4" />
+        </video>
+    </div>
+    {% endif %}
+
+    <figure class="c-figure c-hero__background u-mask d-lg-none" data-test-id="video-hero-image">
+        {% image self.image fill-1920x970-c100 class="c-figure__image" %}
+    </figure>
+
+    <div class="container c-hero__container" data-test-id="video-hero-title">
+        <div class="px-0 col-12 col-lg-10 offset-lg-1">
+            <h1 class="my-4 my-lg-5 u-text-color--white u-text-align--center c-hero__container--title clearfix">{{ self.title }}</h1>
+        </div>
+    </div>
+    <div data-scroll-end>
+        {% include 'gotan/cms/includes/hero_button.html' %}
+    </div>
+</div>

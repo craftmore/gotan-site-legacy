@@ -1,0 +1,39 @@
+.u-text-color {
+    &--white-alt {
+        color: $color-clear-alt;
+    }
+
+    &--purple {
+        color: $color-purple-dark;
+    }
+
+    &--white {
+        color: $color-clear;
+    }
+
+    &--purple-grey {
+        color: $color-purple-grey;
+    }
+
+    &--yellow {
+        color: $color-yellow;
+    }
+}
+
+.u-text-align {
+    &--center {
+        text-align: center;
+    }
+
+    &--left {
+        text-align: left;
+    }
+
+    &--right {
+        text-align: right;
+    }
+}
+
+.u-text-uppercase {
+    text-transform: uppercase;
+}

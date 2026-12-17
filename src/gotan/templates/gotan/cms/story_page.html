@@ -1,0 +1,34 @@
+{% extends 'gotan/layout.html' %}
+{% load wagtailcore_tags wagtailimages_tags %}
+{% load pages_tags %}
+{% block content %}
+    <div class="c-story">
+        <div class="c-qa-block c-qa-block--{{ self.layout }} u-block-margin" data-component="sticky">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12{% if self.layout == 'left' %} col-md-6 offset-xl-1 order-md-last{% else %} col-md-6{% endif %}">
+                        {% include 'gotan/cms/includes/side_hero.html' with image=self.image title=self.title subtitle=self.label %}
+                    </div>
+                    <div class="c-story__content col-12{% if self.layout == 'left' %} col-md-6 col-xl-5{% else %} col-md-6 offset-xl-1 col-xl-5{% endif %}">
+                        <div class="d-none d-md-block">
+                            <div class="col-auto c-badge c-badge--small d-inline-block u-mask u-mask--button">
+                                <h5 class="my-0 u-text-align--center u-text-color--white">{{ self.sub_title|default:self.label }}</h5>
+                            </div>
+                            <h1 class="c-story__content--title mt-3 l-page__title">{{ self.title }}</h1>
+                        </div>
+
+                        {% for child in self.hero_content %}
+                            {% include_block child with no_padding=True block_id=child.id %}
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% render_ingredient %}            
+        </div>
+
+        {% for child in self.content %}
+            {% include_block child with block_id=child.id %}
+            {% render_ingredient %}
+        {% endfor %}
+    </div>
+{% endblock content %}

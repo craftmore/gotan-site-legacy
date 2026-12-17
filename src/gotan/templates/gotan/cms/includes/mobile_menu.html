@@ -1,0 +1,53 @@
+{% load static i18n %}
+
+<div class="l-navigation-dropdown" data-menu-dropdown-xs>
+    <div class="l-navigation-xs d-lg-none js-dropdown-list-xs">
+        {% include 'gotan/cms/includes/menu_header.html' %}
+        <div class="l-navigation-xs__section">
+        {% for element in primary %}
+            {% if element.children %}
+                {% include "./menu_button.html" with title=element.page.title pk=element.page.pk back=False %}
+                <div id="mobile-{{ element.page.pk }}" class="l-navigation-dropdown-xs js-dropown-list-xs">
+                    {% include 'gotan/cms/includes/menu_header.html' with hide_image=True %}
+                    {% include "./mobile_section_header.html" with title=element.page.title pk=element.page.pk %}
+                    {% include "./menu_link.html" with title=element.page.title url=element.page.url pk=element.page.pk page_pk=page.pk %}
+                    {% for level1 in element.children %}
+                        {% if level1.children %}
+                            {% include "./menu_button.html" with title=level1.page.title pk=level1.page.pk back=False %}
+                            <div id="mobile-{{ level1.page.pk }}" class="l-navigation-dropdown-xs js-dropown-list-xs">
+                                {% include 'gotan/cms/includes/menu_header.html' with hide_image=True %}
+                                {% include "./mobile_section_header.html" with title=level1.page.title pk=level1.page.pk previous_title=element.page.title %}
+                                {% include "./menu_link.html" with title=level1.page.title url=level1.page.url pk=level1.page.pk page_pk=page.pk %}
+                                {% for level2 in level1.children %}
+                                    {% if level2.children %}
+                                        {% include "./menu_button.html" with title=level2.page.title pk=level2.page.pk back=False %}
+                                        <div id="mobile-{{ level2.page.pk }}" class="l-navigation-dropdown-xs js-dropown-list-xs">
+                                            {% include 'gotan/cms/includes/menu_header.html' with hide_image=True %}
+                                            {% include "./mobile_section_header.html" with title=level2.page.title pk=level2.page.pk previous_title=level1.page.title %}
+                                            {% for level3 in level2.children %}
+                                                {% if level3.children %}
+                                                    {% include "./menu_button.html" with title=level3.page.title pk=level3.page.pk back=False %}
+                                                    {% include "./menu_button.html" with title=level2.page.title pk=level2.page.pk back=False %}
+                                                    <div id="mobile-{{ level2.page.pk }}" class="l-navigation-dropdown-xs js-dropown-list-xs"></div>
+                                                {% else %}
+                                                    {% include "./menu_link.html" with title=level3.page.title url=level3.page.url pk=level3.page.pk page_pk=page.pk %}
+                                                {% endif %}
+                                            {% endfor %}
+                                        </div>
+                                    {% else %}
+                                        {% include "./menu_link.html" with title=level2.page.title url=level2.page.url pk=level2.page.pk page_pk=page.pk %}
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            {% include "./menu_link.html" with title=level1.page.title url=level1.page.url pk=level1.page.pk page_pk=page.pk light=True %}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            {% else %}
+                {% include "./menu_link.html" with title=element.page.title url=element.page.url pk=element.page.pk page_pk=page.pk %}
+            {% endif %}
+        {% endfor %}
+        </div>
+    </div>
+</div>

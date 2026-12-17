@@ -1,0 +1,38 @@
+.u-odd-border {
+    border-radius: $odd-border-radius;
+}
+
+.u-odd-border-alt {
+    border-radius: $odd-border-radius-alt;
+
+    &--left {
+        border-radius: 255px 20px 225px 20px/0 225px 20px 255px;
+    }
+
+    &--right {
+        border-radius: 255px 0 225px 20px/20px 225px 20px 255px;
+    }
+}
+
+.u-image-border {
+    border-image-source: url('../assets/images/button-outline.svg');
+    border-image-slice: 30;
+    border-image-width: 15px;
+    border-image-outset: 1;
+
+    @include media-breakpoint-up(md) {
+        border-image-width: 30px;
+    }
+
+    &--light {
+        border-image-source: url('../assets/images/button-outline-light.svg');
+    }
+
+    &--yellow {
+        border-image-source: url('../assets/images/button-outline-yellow.svg');
+    }
+
+    &--dark {
+        border-image-source: url('../assets/images/button-outline-dark.svg');
+    }
+}

@@ -1,0 +1,14 @@
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the Title component.
+// -----------------------------------------------------------------------------
+
+.c-title-underlined {
+    display: inline-block;
+    margin: 0;
+
+    &__title {
+        .c-title-underlined--clear & {
+            color: $color-clear;
+        }
+    }
+}

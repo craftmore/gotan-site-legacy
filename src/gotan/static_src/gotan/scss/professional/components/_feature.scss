@@ -1,0 +1,10 @@
+// stylelint-disable declaration-no-important
+.c-feature {
+    &__textblock {
+        background-color: $color-purple-dark !important;
+
+        &--alt {
+            background-color: $color-clear !important;
+        }
+    }
+}

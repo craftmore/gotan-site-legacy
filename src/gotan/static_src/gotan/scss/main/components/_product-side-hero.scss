@@ -1,0 +1,105 @@
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the Side Hero component.
+// -----------------------------------------------------------------------------
+
+.c-product-side-hero {
+    height: auto;
+    display: flex;
+    width: 100%;
+    background-color: $color-clear;
+    flex-direction: column-reverse;
+    padding-bottom: 130px;
+    padding-top: 130px;
+
+    &--right {
+        @include media-breakpoint-up(md) {
+            right: 0;
+            margin-right: -25%;
+        }
+    }
+
+    &--left {
+        @include media-breakpoint-up(md) {
+            left: 0;
+            margin-left: -25%;
+        }
+    }
+
+    @include media-breakpoint-up(md) {
+        position: absolute;
+        top: 10px;
+
+        // Dynamic image width based on the container and viewports
+        $container-width: map-get($container-max-widths, md);
+        $column-width: ($container-width * 0.5) - ($grid-gutter-width * 0.5); // col-md-6
+        // viewport - container + column-width
+        width: calc(((100vw - #{$container-width}) / 2) + #{$column-width});
+    }
+
+    @include media-breakpoint-up(xl) {
+        margin-top: -150px;
+        width: calc(100vw / 2 - 150px);
+    }
+
+    &__figure {
+        height: 100%;
+
+        &::before {
+            background-image: none;
+        }
+
+        @include media-breakpoint-up(lg) {
+            margin: 40px;
+        }
+    }
+
+    &__image {
+        height: 100%;
+        width: auto;
+        margin: 0 auto;
+        max-height: 340px;
+
+        .c-product-side-hero--right & {
+            @include media-breakpoint-up(md) {
+                object-position: top left;
+            }
+        }
+
+        .c-product-side-hero--left & {
+            @include media-breakpoint-up(md) {
+                object-position: top right;
+            }
+        }
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 15px;
+
+        .l-page__title {
+            color: $color-purple-dark;
+        }
+
+        @include media-breakpoint-up(lg) {
+            @include position(absolute, 0 0 0 0);
+        }
+    }
+}
+
+/**
+ * Used as a different placement on the page.
+ * Just to make sure the space gets reserved for the side hero
+ */
+.c-product-side-hero-spacer {
+    display: none;
+
+    @include media-breakpoint-up(md) {
+        display: block;
+        height: 1000px;
+        margin-bottom: 72px;
+        margin-top: 40px;
+    }
+}

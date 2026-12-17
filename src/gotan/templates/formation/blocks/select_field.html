@@ -1,0 +1,11 @@
+{% extends "formation/blocks/base_field.html" %}
+{% load i18n %}
+
+{% block input_tag %}
+    <select id="{{ field_id }}" data-component="customselect" name="{{ self.name }}" class="c-form__control" data-form-placeholder="{% trans 'Select an option' %}">
+        <option></option>
+        {% for option in self.options %}
+        <option value="{{ option.name }}"{% if field_value == option.name %} selected{% endif %}>{{ option.label }}</option>
+        {% endfor %}
+    </select>
+{% endblock input_tag %}

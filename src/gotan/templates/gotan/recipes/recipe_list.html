@@ -1,0 +1,22 @@
+{% load i18n pages_tags wagtailcore_tags wagtailimages_tags static %}
+
+<div class="row u-block-margin">
+    <span class="hidden" data-result-meta='{"resultCount": "{{ paginator.count }}", "hasNextPage": {% if page_obj.has_next %}true{% else %}false{% endif %}}'>
+    </span>
+
+    <div class="c-filter-container col-12">
+        <div class="row">
+            {% if filters_active %}<div class="c-filter-reset" data-reset-filters>{% trans 'Reset all filters' %}</div>{% endif %}
+            {% include 'gotan/recipes/includes/desktop_filter.html' %}
+            {% include 'gotan/recipes/includes/mobile_filter.html' %}
+        </div>
+    </div>
+
+    {% for recipe in recipes %}
+    <div class="col-12 col-md-6 col-lg-4 my-3">
+        {% include 'gotan/recipes/includes/recipe_card.html' %}
+    </div>
+    {% endfor %}
+</div>
+
+{% include 'gotan/partials/pagination.html' with queryset=recipes anchor='recipe' %}

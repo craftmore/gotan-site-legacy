@@ -1,0 +1,13 @@
+{% load i18n %}
+
+<div class="col-12 col-md-6 mb-md-0 l-footer__content-contact" data-test-id="footer-contact">
+    <div class="mt-0 l-footer__content-contacttitle u-text-align--center">{{ self.title }}</div>
+    <div class="row justify-content-center">
+        <div class="col-auto lead mb-3 mb-md-0 u-text-color--purple-grey">
+            E-mail: <a href="mailto:{{ self.email }}" title="{{ self.email }}">{{ self.email }}</a>
+        </div>
+        <div class="col-auto ml-md-3 lead u-text-color--purple-grey">
+            {% trans 'Telephone' %}: <a href="tel:{{ self.phone }}" title="{{ self.phone }}">{{ self.phone }}</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,29 @@
+{% load i18n static wagtailimages_tags %}
+
+<div class="container u-block-margin c-did-you-know-block">
+    <span class="c-did-you-know-block__questionmark">?</span>
+    <div class="row">
+        <div class="col-12 col-lg-4 col-xl-3 c-did-you-know-block__image">
+            {% if self.image %}
+            <figure class="c-figure u-mask">
+                {% image self.image fill-940x800-c80 class="c-figure__image" %}
+            </figure>
+            {% else %}
+            <img src="{% static 'gotan/assets/images/did-you-know-fallback.png' %}" alt="{% trans 'Did you know..' %}" />
+            {% endif %}
+        </div>
+        <div class="col-12 col-lg-8 offset-lg-3">
+            <div class="c-did-you-know-block__content u-mask">
+                <h5 class="mb-4">{% trans 'Did you know..' %}</h5>
+                <h3 class="my-0">{{ self.text }}</h3>
+                {% if self.cta %}
+                    {% include 'gotan/cms/includes/cta.html' with is_primary=False has_icon=True text=self.cta_text_value link=self.cta.url %}
+                {% else %}
+                    <svg class="d-block c-did-you-know-block__underline" width="100%" height="20px">
+                        <use xlink:href="#sprite-underline" href="#sprite-underline" />
+                    </svg>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,111 @@
+{% load i18n %}
+{# USP's #}
+{# TODO: Keep/remove. At the moment, we don't have any usps, after the demo we will get a decision from Go-Tan about this element #}
+{% if product.usps %}
+<div class="c-product-detail__usps u-block-margin">
+    <div class="c-product-detail__usp-list">
+        <div class="usp-1">
+            icon
+        </div>
+        <div class="usp-2">
+            icon
+        </div>
+        <div class="usp-3">
+            icon
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{# Product marketing info #}
+{% if product.marketing_info %}
+<div class="container u-block-margin">
+    <div class="{% if not no_padding %}c-text-block{% endif %}" data-test-id="text-block">
+        <div class="row">
+            <div class="col-12 lead" data-test-id="text-block-text">
+                <div class="c-text-block__content">
+                    {{ product.marketing_info|safe }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{# ingredients #}
+{% if product.ingredients %}
+<div class="container u-block-margin">
+    <div class="{% if not no_padding %}c-text-block{% endif %}" data-test-id="text-block">
+        <div class="row">
+            <div class="col-12{% if self.layout == 'two_column' %} col-md-6{% endif %}" data-test-id="text-block-title">
+                {% include 'gotan/cms/includes/title_with_underline.html' with title="Ingredients" extraClass="h4" %}
+            </div>
+
+            <div class="col-12 lead mt-3" data-test-id="text-block-text">
+                <div class="c-text-block__content">
+                    {{ product.ingredients|safe }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container u-block-margin">
+    * = {% trans "Organically produced" %}<br>
+    <strong>{% trans "Bold" %}</strong> = {% trans "Allergens" %}
+</div>
+{% endif %}
+
+{# table #}
+<div class="container u-block-margin" data-component="tabs">
+    <div class="c-profile-card__content">
+        <ul class="c-product-detail__tab-list">
+            <li class="c-product-detail__tab c-product-detail__tab--active" data-tab="allergens" aria-controls="allergens" aria-selected="false">
+                <span class="c-product-detail__tab-title h5">{% trans "Allergens" %}</span>
+                <svg width="100%" height="20px">
+                    <use xlink:href="#sprite-underline-green" href="#sprite-underline-green" />
+                </svg>
+            </li>
+            <li class="c-product-detail__tab" data-tab="nutritions" aria-controls="nutritions" aria-selected="true">
+                <span class="c-product-detail__tab-title h5">{% trans "Nutritional facts" %}</span>
+                <svg width="100%" height="20px">
+                    <use xlink:href="#sprite-underline-green" href="#sprite-underline-green" />
+                </svg>
+            </li>
+        </ul>
+
+        <div class="c-product-detail__pane c-product-detail__pane--active" data-pane aria-labelledby="allergens-tab" id="allergens">
+            <dl class="c-profile-card__table">
+                {% if product.allergens_contains %}
+                    <h5>{% trans "contains" %}</h5>
+                    {% for allergen in product.allergens_contains %}
+                        <div class="d-flex flex-wrap c-profile-card__table-row">
+                            <dt class="col c-profile-card__table-row-key u-text-color--purple">{{ allergen|safe }}</dt>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <h5>{% trans "contains no allergens" %}</h5>
+                {% endif %}
+
+                {% if product.allergens_might_contain %}
+                    <h5>{% trans "might contain" %}</h5>
+                    {% for allergen in product.allergens_might_contain %}
+                        <div class="d-flex flex-wrap c-profile-card__table-row">
+                            <dt class="col c-profile-card__table-row-key u-text-color--purple">{{ allergen|safe }}</dt>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </dl>
+        </div>
+
+        <div class="u-mask c-product-detail__pane" data-pane aria-labelledby="nutritions-tab" id="nutritions">
+            <dl class="c-profile-card__table">
+                {% for key, value in nutrions.items %}
+                <div class="d-flex flex-wrap c-profile-card__table-row">
+                    <dt class="col c-profile-card__table-row-key u-text-color--purple">{{ value.nutrion_type.name|safe }}</dt>
+                    <dd class="col c-profile-card__table-row-value u-text-align--right">{{ value.value|safe }}</dd>
+                </div>
+                {% endfor %}
+            </dl>
+        </div>
+    </div>
+</div>

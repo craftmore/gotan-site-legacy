@@ -1,0 +1,16 @@
+{% load wagtailimages_tags %}
+
+<div class="container u-block-margin c-related-items" data-component="slider">
+    <div class="row">
+        <div class="col-12 u-text-align--center mb-3 mb-xl-5">
+            {% include 'gotan/cms/includes/title_with_underline.html' with title=self.title %}
+        </div>
+    </div>
+    <div class="row" data-slider-cards="{{ block_id }}">
+        {% for recipe in self.recipes %}
+            <div class="col-12{% if self.recipes|length == 2 %} col-lg-6 c-related-items--2{% else %} col-lg-4 c-related-items--3{% endif %}{% if self.recipes|length == 3 %} c-recipe-card--move-down{% endif %}">
+                {% include 'gotan/cms/includes/related_item_card.html' with url=recipe.value.page.url image=recipe.value.image_value title=recipe.value.title_value label=recipe.value.label_value duration=recipe.value.page.duration persons=recipe.value.page.persons %}
+            </div>
+        {% endfor %}
+    </div>
+</div>

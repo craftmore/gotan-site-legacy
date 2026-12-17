@@ -1,0 +1,17 @@
+{% load i18n %}
+
+<div class="c-cookie u-mask u-mask--button" data-component="cookie" data-test-id="cookie-bar">
+    <div class="container-fluid u-position-relative">
+        <div class="c-cookie__content">
+            {% trans 'To make your visit to our website even more user-friendly and personal, we use cookies. With these cookies, we and third parties can provide you with relevant content or advertisements inside and outside our website. By clicking on "Accept" or by closing the message, you agree to the use of all cookies as described in our Privacy Statement.' %}
+        </div>
+        <div class="c-cookie__close d-lg-none" data-button>
+            <svg class="c-icon c-cookie__icon">
+                <use xlink:href="#sprite-close" href="#sprite-close" />
+            </svg>
+        </div>
+        <button class="c-cookie__button d-none d-lg-block u-mask u-mask--button" data-button>
+            {% trans "Accept" %}
+        </button>
+    </div>
+</div>

@@ -1,0 +1,13 @@
+{% load wagtailembeds_tags wagtailimages_tags %}
+
+<div class="container u-block-margin c-video-wrapper" data-component="video">
+    <div class="c-video-wrapper__overlay u-mask u-mask--video" data-overlay>
+
+        <svg class="c-icon c-video-wrapper__button-icon">
+            <use xlink:href="#sprite-play" href="#sprite-play" />
+        </svg>
+        {% image self.image fill-1920x1080 class="c-figure__image" %}
+    </div>
+
+    <div class="c-video u-mask u-mask--video embed-responsive-16by9" data-video-player data-video-url="{{self.embed.url}}"></div>
+</div>

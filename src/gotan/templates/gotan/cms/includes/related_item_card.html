@@ -1,0 +1,35 @@
+{% load wagtailimages_tags i18n static %}
+
+<a href="{{ url }}" class="c-recipe-card" data-test-id="recipe-card">
+    <figure class="c-figure--recipecard u-mask">
+        {% image image fill-350x500-c100 class="c-recipe-card__image c-figure__image" %}
+    </figure>
+    <div class="c-recipe-card__content">
+        {% with page.page_theme as default_theme %}
+        <div class="c-recipe-card__recipe-label c-recipe-card__recipe-label--{{ theme|default:default_theme }} u-mask u-mask--button col-auto">
+        {% endwith %}
+            <h5 class="m-0 u-text-color--white-alt">{{ recipe.get_category_display|default:label }}</h5>
+        </div>
+        <h3 class="mt-3{% if duration %} mb-5{% else %} mb-0{% endif %} c-recipe-card__title u-text-color--white-alt">{{ title }}</h3>
+
+        {% if duration %}
+        <div class="d-flex">
+            <div class="c-recipe-card__preparation">
+                <svg class="c-icon c-recipe-card__preparation-icon">
+                    <use xlink:href="#sprite-clock" href="#sprite-clock" />
+                </svg>
+                <h5 class="my-0 c-recipe-card__preparation-label">{{ duration }} min.</h5>
+            </div>
+            <div class="c-recipe-card__preparation ml-3">
+                <svg class="c-icon c-recipe-card__preparation-icon">
+                    <use xlink:href="#sprite-eters" href="#sprite-eters" />
+                </svg>
+                <h5 class="my-0 c-recipe-card__preparation-label">{{ persons }} {% trans 'Persons' %}</h5>
+            </div>
+        </div>
+        {% endif %}
+        <svg class="c-icon c-recipe-card__arrow">
+            <use xlink:href="#sprite-arrow-right-big" href="#sprite-arrow-right-big" />
+        </svg>
+    </div>
+</a>

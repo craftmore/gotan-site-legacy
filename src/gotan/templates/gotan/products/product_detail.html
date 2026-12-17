@@ -1,0 +1,41 @@
+{% extends 'gotan/layout.html' %}
+{% load app_pages_tags wagtailimages_tags i18n %}
+{% load pages_tags %}
+{% block content %}
+<div class="c-product-detail">
+    <div class="container">
+        <a href="{% app_page_url "product_list" product.category.slug %}" class="c-button--back">
+            <svg class="c-button--back-icon my-auto mx-auto my-lg-0 ml-lg-0 mr-lg-2" width="14" height="15">
+                <use xlink:href="#sprite-arrow-left" href="#sprite-arrow-left" />
+            </svg>
+            <span class="d-none d-lg-block">{% trans "Back to overview" %}</span>
+        </a>
+    </div>
+    <div class="c-qa-block u-block-margin" data-component="sticky">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-6">
+                    {% include 'gotan/cms/includes/product_side_hero.html' with object=product %}
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="d-none d-md-block c-product-detail__right-pane">
+                        {% if object.product.is_new %}
+                            <div class="col-auto c-badge c-badge--small d-inline-block u-mask u-mask--button">
+                                <h5 class="my-0 u-text-align--center u-text-color--white">{% trans 'New' %}</h5>
+                            </div>
+                        {% endif %}
+                        <h1 class="mt-3 l-page__title">{{ product.name }}</h1>
+                        <div class="d-none d-md-block">
+                            {% include 'gotan/products/pdp_information.html' with no_padding=True %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% render_ingredient %}
+    <div class="d-block d-md-none">
+        {% include 'gotan/products/pdp_information.html' %}
+    </div>
+</div>
+{% endblock content %}

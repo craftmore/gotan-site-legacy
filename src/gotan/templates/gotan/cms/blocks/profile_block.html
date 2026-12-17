@@ -1,0 +1,21 @@
+{% load wagtailimages_tags %}
+
+<div class="c-profile-card">
+    <div class="c-profile-card__image-container">
+        {% image self.profile_image fill-140x140-c100 class="c-profile-card__image" %}
+    </div>
+    <div class="c-profile-card__content u-mask">
+        <div class="c-profile-card__title">
+            {% include 'gotan/cms/includes/title_with_underline.html' with title=self.name extraClass='h3' %}
+        </div>
+    
+        <dl class="c-profile-card__table">
+            {% for row in self.table %}
+            <div class="d-flex flex-wrap c-profile-card__table-row">
+                <dt class="col c-profile-card__table-row-key u-text-color--purple lead">{{ row.key }}</dt>
+                <dd class="col c-profile-card__table-row-value u-text-align--right lead">{{ row.value }}</dd>
+            </div>
+            {% endfor %}
+        </dl>
+    </div>
+</div>

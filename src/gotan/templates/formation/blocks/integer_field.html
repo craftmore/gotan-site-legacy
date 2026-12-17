@@ -1,0 +1,5 @@
+{% extends "formation/blocks/base_field.html" %}
+
+{% block input_tag %}
+    <input type="number" id="{{ field_id }}" name="{{ self.name }}" value="{{ field_value }}"{% if self.placeholder %} placeholder="{{ self.placeholder }}"{% endif %} class="c-form__control" />
+{% endblock input_tag %}

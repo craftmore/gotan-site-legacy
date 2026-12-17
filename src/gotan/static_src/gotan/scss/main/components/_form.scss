@@ -1,0 +1,13 @@
+.c-form {
+    &__feedback {
+        text-align: left;
+
+        &--fail {
+            color: $color-red;
+        }
+
+        &--success {
+            color: $color-green;
+        }
+    }
+}

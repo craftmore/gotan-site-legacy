@@ -1,0 +1,35 @@
+.u-mask {
+    mask-image: url('../assets/images/go-tan_shape.svg');
+    mask-mode: alpha;
+    mask-repeat: no-repeat;
+    mask-size: 100% 100%;
+    mask-position: center;
+
+    &--inverted {
+        mask-image: url('../assets/images/go-tan_shape-inverted.svg');
+    }
+
+    &--button {
+        mask-image: url('../assets/images/go-tan_button.svg');
+    }
+
+    &--button-o {
+        mask-image: url('../assets/images/go-tan_button-outline.svg');
+    }
+
+    &--speech-bubble {
+        mask-image: url('../assets/images/go-tan_bubble.svg');
+    }
+
+    &--speech-bubble-right {
+        mask-image: url('../assets/images/go-tan_bubble-right.svg');
+    }
+
+    &--randomizer {
+        mask-image: url('../assets/images/go-tan_randomizer.svg');
+    }
+
+    &--video {
+        mask-image: url('../assets/images/go-tan_video-shape.svg');
+    }
+}

@@ -1,0 +1,18 @@
+{% load i18n navigation_tags %}
+
+<div class="c-newsletter" data-test-id="newsletter-component">
+    <div class="container c-newsletter__container">
+        <div class="row">
+            <div class="col-12 col-md-6">
+                <div class="col-12 col-md-10">
+                    {% trans 'Sign up for our newsletter and stay up-to-date!' as newsletter_title %}
+                    {% include 'gotan/cms/includes/title_with_underline.html' with title=newsletter_title extraClass="u-text-color--white h3" %}
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                {% include 'gotan/forms/newsletter.html' %}
+            </div>
+        </div>
+    </div>
+</div>
+    

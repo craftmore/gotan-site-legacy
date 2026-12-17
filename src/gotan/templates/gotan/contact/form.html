@@ -1,0 +1,23 @@
+{% load i18n wagtailcore_tags formation_tags %}
+
+{% if form_success %}
+    <div class="c-form-thanks">
+        <svg class="c-form-thanks__icon">
+            <use xlink:href="#sprite-check" href="#sprite-check"></use>
+        </svg>
+        <h2 class="c-form-thanks__title c-title-underlined">
+            <span class="c-title-underlined__title">{% trans 'Thanks' %}</span>
+            <svg class="d-block" width="100%" height="20px">
+                <use xlink:href="#sprite-underline" href="#sprite-underline"></use>
+            </svg>
+        </h2>
+        <p class="c-form-thanks__text">{{ self.thank_you_message }}</p>
+    </div>
+    {% else %}
+    <form class="c-form{% if form_success == False %} c-form__error{% endif %}" data-formation-form method="POST" action="{% url "process-block-form" %}" novalidate>
+        {% page_token page self.id %}
+        {% for field in self.fields %}
+        {% include_block field %}
+        {% endfor %}
+    </form>
+{% endif %}

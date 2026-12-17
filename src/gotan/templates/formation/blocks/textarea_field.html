@@ -1,0 +1,5 @@
+{% extends "formation/blocks/base_field.html" %}
+
+{% block input_tag %}
+    <textarea id="{{ field_id }}" name="{{ self.name }}"{% if self.placeholder %} placeholder="{{ self.placeholder }}"{% endif %} class="c-form__control">{{ field_value }}</textarea>
+{% endblock input_tag %}

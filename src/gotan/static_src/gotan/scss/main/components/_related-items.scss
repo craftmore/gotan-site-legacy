@@ -1,0 +1,42 @@
+.c-related-items {
+    display: flex;
+    flex-direction: column;
+
+    &--2 {
+        max-height: 630px;
+    }
+    .slick-list {
+        margin-left: -50px;
+    }
+
+    .slick-dotted.slick-slider {
+        padding-bottom: 30px;
+    }
+
+    .slick-dots {
+        bottom: 0;
+    }
+
+    .slick-dots li {
+        padding: 0;
+    }
+
+    .slick-dots li button {
+        width: 10px;
+        height: 10px;
+        background-color: rgba($color-purple, 40%);
+        border-radius: 100%;
+
+        &::before {
+            display: none;
+        }
+    }
+
+    .slick-dots li.slick-active button {
+        background-color: $color-purple;
+    }
+
+    .slick-initialized {
+        overflow: hidden;
+    }
+}

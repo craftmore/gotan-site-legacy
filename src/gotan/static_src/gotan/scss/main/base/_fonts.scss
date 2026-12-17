@@ -1,0 +1,20 @@
+// -----------------------------------------------------------------------------
+// This file contains all @font-face declarations, if any.
+// -----------------------------------------------------------------------------
+
+$font-path: '../assets/fonts';
+
+@font-face {
+    font-family: 'go-tanbold';
+    src: url('#{$font-path}/go-tan-bold-webfont.woff2') format('woff2'),
+        url('#{$font-path}/go-tan-bold-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'fira_sans_condensedregular';
+    src: url('#{$font-path}/FiraSansCondensed-Regular-webfont.woff');
+    font-weight: normal;
+    font-style: normal;
+}
